@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ocarina of Time (N64) — 100% Checklist</title>
+  <style>
+    :root {
+      --bg: #120f1d;
+      --surface: #1d1830;
+      --surface-hover: #272040;
+      --border: #362c59;
+      --text: #f3effa;
+      --muted: #a69ec2;
+      --accent: #a855f7;
+      --gold: #facc15;
+      --heart: #f43f5e;
+      --green: #10b981;
+      --sky: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(180deg, #24193d 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1rem 0.9rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    @media (max-width: 760px), (max-height: 600px) { header { position: static; } }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 1rem; margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    h1 span.badge {
+      font-size: 0.75rem; background: var(--accent); color: #fff;
+      padding: 0.15rem 0.5rem; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+
+    h1 span.version { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-left: 0.35rem; }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    button.btn-secondary {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.55rem 0.85rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button.btn-secondary:hover { background: var(--surface-hover); border-color: var(--accent); }
+
+    button.reset-btn {
+      background: transparent; border: 1px solid #5c2838; color: #fda4af;
+      padding: 0.55rem 0.9rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+      transition: background 0.15s;
+    }
+    button.reset-btn:hover { background: rgba(244, 63, 94, 0.15); }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .how-row { align-items: flex-start; }
+    .how-list { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; color: var(--muted); }
+    .how-line b { color: var(--text, inherit); }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.45rem 0.7rem; }
+    .stat-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .stat-value { font-size: 1.02rem; font-weight: 700; margin-top: 0.05rem; }
+    .stat-value.hearts { color: var(--heart); }
+    .stat-value.masks { color: var(--gold); }
+    .stat-value.steps { color: var(--sky); }
+    .stat-value.gear { color: var(--green); }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+
+    input[type="search"], select {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.55rem 0.85rem; border-radius: 8px; font-size: 0.9rem; outline: none;
+    }
+    input[type="search"] { flex: 1; min-width: 210px; }
+    input[type="search"]:focus, select:focus { border-color: var(--accent); }
+
+    .filter-toggle {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.5rem 0.85rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; user-select: none; transition: background 0.15s, border-color 0.15s;
+    }
+    .filter-toggle:hover { background: var(--surface-hover); border-color: var(--green); }
+
+    .filter-toggle input[type="checkbox"], .inv-item input[type="checkbox"] {
+      appearance: none; width: 18px; height: 18px; min-width: 18px;
+      border: 2px solid var(--green); border-radius: 5px;
+      display: grid; place-content: center; background: #120f1d; cursor: pointer;
+    }
+    .filter-toggle input[type="checkbox"]:checked, .inv-item input[type="checkbox"]:checked {
+      background: var(--green); border-color: var(--green);
+    }
+    .filter-toggle input[type="checkbox"]:checked::after, .inv-item input[type="checkbox"]:checked::after {
+      content: "✓"; color: #052e16; font-weight: 900; font-size: 12px;
+    }
+
+    .inventory-panel {
+      margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.15rem;
+    }
+    .inventory-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; margin-bottom: 0.85rem; padding-bottom: 0.55rem; border-bottom: 1px solid var(--border);
+    }
+    .inventory-title { font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .inventory-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .inv-group-title {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+      margin: 0.75rem 0 0.45rem; font-weight: 700;
+    }
+    .inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 0.45rem; }
+    .inv-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .inv-label { font-weight: 600; }
+    .inv-how { font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
+    .inv-jump { font-size: 0.72rem; }
+    .inv-jump a { color: var(--accent); text-decoration: underline dotted; }
+    .inv-item {
+      display: flex; align-items: center; gap: 0.55rem; background: #151124;
+      border: 1px solid #2b2247; border-radius: 8px; padding: 0.5rem 0.65rem;
+      font-size: 0.86rem; cursor: pointer; user-select: none; transition: border-color 0.15s, background 0.15s;
+    }
+    .inv-item:hover { background: #211a38; border-color: var(--accent); }
+    .inv-item.owned { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.08); }
+
+    .section-title {
+      font-size: 1.2rem; font-weight: 700; margin: 2rem 0 0.75rem; padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
+    }
+    .section-count { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+
+    .checklist { display: grid; gap: 0.65rem; }
+
+    .item {
+      display: flex; align-items: flex-start; gap: 0.85rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    .item:hover { background: var(--surface-hover); border-color: var(--accent); }
+    .item.checked { opacity: 0.62; background: #161224; }
+    .item.checked .item-title { text-decoration: line-through; color: var(--muted); }
+
+    .item input[type="checkbox"].main-check {
+      appearance: none; width: 22px; height: 22px; min-width: 22px;
+      border: 2px solid var(--accent); border-radius: 6px; margin-top: 2px;
+      display: grid; place-content: center; cursor: pointer; background: #120f1d;
+    }
+    .item input[type="checkbox"].main-check:checked { background: var(--green); border-color: var(--green); }
+    .item input[type="checkbox"].main-check:checked::after { content: "✓"; color: #052e16; font-weight: 900; font-size: 14px; }
+
+    .item-body { flex: 1; min-width: 0; }
+    .item-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.35rem; }
+    .item-title { font-weight: 700; font-size: 1rem; cursor: pointer; }
+
+    .tag { font-size: 0.72rem; padding: 0.12rem 0.5rem; border-radius: 6px; font-weight: 600; background: #2b2347; color: #d8b4fe; }
+    .tag.mask { background: rgba(250, 204, 21, 0.15); color: var(--gold); }
+    .tag.heart { background: rgba(244, 63, 94, 0.15); color: #fda4af; }
+    .tag.container { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+    .tag.day { background: rgba(56, 189, 248, 0.15); color: var(--sky); }
+    .tag.tod { background: rgba(168, 85, 247, 0.18); color: #e9d5ff; }
+    .tag.skulltula { background: rgba(250, 204, 21, 0.15); color: var(--gold); }
+    .tag.song, .tag.gear, .tag.bottle { background: rgba(56, 189, 248, 0.15); color: var(--sky); }
+    .tag.fairy, .tag.trade { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; }
+    .tag.ready { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .tag.missing { background: rgba(244, 63, 94, 0.15); color: #fda4af; }
+    .tag.chain { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+
+    .item-desc { font-size: 0.92rem; color: #d4cee8; }
+
+    .req-block { margin-top: 0.55rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.82rem; }
+    .req-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .req-label { color: var(--muted); font-weight: 700; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.05em; margin-right: 0.2rem; }
+    .gear-chip { padding: 0.1rem 0.45rem; border-radius: 5px; font-weight: 600; font-size: 0.76rem; }
+    .gear-chip.have { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .gear-chip.need { background: rgba(244, 63, 94, 0.1); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
+    .cond-text { color: #e2dcf5; }
+
+    .item-meta { margin-top: 0.5rem; font-size: 0.82rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .item-meta a { color: #c084fc; text-decoration: none; font-weight: 600; }
+    .item-meta a:hover { text-decoration: underline; }
+
+    .toggle-steps-btn {
+      background: #251d40; border: 1px solid #433670; color: #e9d5ff; font-size: 0.78rem; font-weight: 600;
+      padding: 0.22rem 0.6rem; border-radius: 6px; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .toggle-steps-btn:hover { background: #312654; border-color: var(--accent); }
+
+    .sub-checklist {
+      margin-top: 0.65rem; padding: 0.65rem 0.8rem; background: #141022; border: 1px solid #2c234a;
+      border-radius: 8px; display: none; flex-direction: column; gap: 0.5rem;
+    }
+    .sub-checklist.open { display: flex; }
+
+    .sub-item { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.86rem; color: #ddd6fe; cursor: pointer; user-select: none; }
+    .sub-item .step-num { color: var(--sky); font-weight: 700; min-width: 1.4rem; }
+    .sub-item.done span.step-text { text-decoration: line-through; color: var(--muted); }
+
+    .sub-item input[type="checkbox"].sub-check {
+      appearance: none; width: 16px; height: 16px; min-width: 16px; border: 1.5px solid var(--sky);
+      border-radius: 4px; margin-top: 3px; display: grid; place-content: center; cursor: pointer; background: #120f1d;
+    }
+    .sub-item input[type="checkbox"].sub-check:checked { background: var(--sky); border-color: var(--sky); }
+    .sub-item input[type="checkbox"].sub-check:checked::after { content: "✓"; color: #082f49; font-weight: 900; font-size: 11px; }
+
+    .tip-box {
+      margin-top: 0.3rem; padding: 0.45rem 0.65rem; border-left: 3px solid var(--gold);
+      background: rgba(250, 204, 21, 0.06); font-size: 0.82rem; color: #fde68a; border-radius: 0 6px 6px 0;
+    }
+
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--muted); }
+
+    .view-tabs { display: flex; gap: 0.35rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .view-tabs button {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    }
+    .view-tabs button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .tag.bottle { background: rgba(56, 189, 248, 0.15); color: var(--sky); }
+    .tag.fairy { background: rgba(236, 72, 153, 0.15); color: #f9a8d4; }
+    .tag.now { background: rgba(250, 204, 21, 0.2); color: var(--gold); }
+    .tag.cycle { background: rgba(251, 146, 60, 0.15); color: #fdba74; }
+    .tag.note { background: rgba(250, 204, 21, 0.12); color: #fde68a; }
+
+    .link-chip {
+      padding: 0.1rem 0.45rem; border-radius: 5px; font-weight: 600; font-size: 0.76rem; cursor: pointer;
+      background: rgba(168, 85, 247, 0.12); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+    .link-chip:hover { border-color: var(--accent); background: rgba(168, 85, 247, 0.25); }
+    .link-chip.done { opacity: 0.55; text-decoration: line-through; }
+    .step-link { color: var(--accent); text-decoration: underline; cursor: pointer; }
+    .gear-chip.clickable { cursor: pointer; text-decoration: underline dotted; }
+    .when-chip { padding: 0.1rem 0.45rem; border-radius: 5px; font-size: 0.76rem; background: rgba(56, 189, 248, 0.1); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.3); }
+
+    .region-progress { height: 5px; background: #2b2247; border-radius: 999px; overflow: hidden; margin: -0.45rem 0 0.8rem; }
+    .region-progress > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); }
+
+    .notes-box {
+      width: 100%; margin-top: 0.55rem; min-height: 64px; resize: vertical; background: #141022; color: var(--text);
+      border: 1px solid #2c234a; border-radius: 8px; padding: 0.5rem 0.65rem; font: inherit; font-size: 0.85rem;
+    }
+    .notes-box:focus { outline: none; border-color: var(--gold); }
+
+    .counter { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; }
+    .counter button {
+      width: 26px; height: 26px; border-radius: 6px; border: 1px solid #433670; background: #251d40;
+      color: #e9d5ff; font-weight: 800; cursor: pointer;
+    }
+    .counter button:hover { border-color: var(--accent); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%) translateY(150%);
+      background: #2a2145; border: 1px solid var(--accent); color: var(--text); padding: 0.65rem 0.9rem;
+      border-radius: 10px; font-size: 0.88rem; z-index: 200; transition: transform 0.2s; max-width: 92vw;
+      display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 0.3rem 0.7rem; font-weight: 700; cursor: pointer; }
+    [role="button"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .item.flash { animation: flash 1.6s ease-out; }
+    @keyframes flash { 0% { box-shadow: 0 0 0 3px var(--gold); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="top-bar">
+      <h1>Ocarina of Time <span class="badge">N64 Checklist</span> <span class="version" id="app-version"></span></h1>
+      <div class="top-actions">
+        <button class="btn-secondary" onclick="toggleInventoryPanel()">Toggle Collected Gear</button>
+        <button class="btn-secondary" onclick="toggleAllSteps(true)">Expand All Steps</button>
+        <button class="btn-secondary" onclick="toggleAllSteps(false)">Collapse All Steps</button>
+        <button class="btn-secondary" onclick="exportProgress()">Export Progress</button>
+        <button class="btn-secondary" onclick="document.getElementById('import-file').click()">Import Progress</button>
+        <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importProgress(this)" />
+        <button class="reset-btn" onclick="resetProgress()">Reset All Checkmarks</button>
+      </div>
+    </div>
+
+    <div class="stats-grid" id="stats"></div>
+
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search item, location, step, or required item..." oninput="render()" />
+      <select id="type-filter" onchange="render()"></select>
+      <select id="age-filter" onchange="render()">
+        <option value="all">Child and Adult</option>
+        <option value="child">Child Link</option>
+        <option value="adult">Adult Link</option>
+      </select>
+      <select id="tod-filter" onchange="render()">
+        <option value="all">Day and Night</option>
+        <option value="day">Day</option>
+        <option value="night">Night</option>
+      </select>
+      <select id="region-filter" onchange="render()"></select>
+      <select id="status-filter" onchange="render()">
+        <option value="all">Show All</option>
+        <option value="unchecked">Uncollected Only</option>
+        <option value="checked">Collected Only</option>
+      </select>
+      <select id="sort-mode" onchange="onSortChange()">
+        <option value="default">Sort: Game order</option>
+        <option value="closest">Sort: Closest to done</option>
+      </select>
+      <select id="group-mode" onchange="onGroupChange()">
+        <option value="region">Group: By region</option>
+        <option value="type">Group: By category</option>
+      </select>
+      <label class="filter-toggle" title="Show only items whose required items and bosses you have ticked">
+        <input type="checkbox" id="owned-only-filter" onchange="render()" />
+        <span>Items I Have On Me</span>
+      </label>
+      <label class="filter-toggle" title="Hide items you've already marked as completed">
+        <input type="checkbox" id="hide-completed-filter" onchange="onHideCompletedChange()" />
+        <span>Hide Completed</span>
+      </label>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="inventory-panel" id="inventory-panel">
+    <div class="inventory-header">
+      <div class="inventory-title">
+        <span>Collected Items &amp; Gear Checklist</span>
+        <span class="tag ready" id="owned-summary">0 on hand</span>
+      </div>
+      <div class="inventory-actions">
+        <button type="button" class="btn-secondary" onclick="setAllGear(true)">Check All Gear</button>
+        <button type="button" class="btn-secondary" onclick="setAllGear(false)">Clear Gear</button>
+      </div>
+    </div>
+    <div id="inventory-grid-container"></div>
+  </section>
+</div>
+
+<main class="container" id="app"></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script id="data">
+// Bump this on each release; it is shown next to the title and saved in exports.
+const APP_VERSION = "0.10.0";
+
+// "how" is shown for gear that has no card of its own yet
+const GEAR_ITEMS = [
+  { id: "g_kokiri_sword", group: "Equipment", label: "Kokiri Sword" },
+  { id: "g_deku_shield", group: "Equipment", label: "Deku Shield" },
+  { id: "g_hylian_shield", group: "Equipment", label: "Hylian Shield" },
+  { id: "g_slingshot", group: "Items", label: "Fairy Slingshot" },
+  { id: "g_ocarina", group: "Items", label: "Fairy Ocarina" },
+  { id: "g_bracelet", group: "Items", label: "Goron's Bracelet" },
+  { id: "g_bombs", group: "Items", label: "Bomb Bag" },
+  { id: "g_boomerang", group: "Items", label: "Boomerang" },
+  { id: "g_silver_scale", group: "Equipment", label: "Silver Scale" },
+  { id: "g_sticks_1", group: "Upgrades", label: "Deku Stick Upgrade (20)" },
+  { id: "g_sticks_2", group: "Upgrades", label: "Deku Stick Upgrade (30)" },
+  { id: "g_nuts_1", group: "Upgrades", label: "Deku Nut Upgrade (30)" },
+  { id: "g_nuts_2", group: "Upgrades", label: "Deku Nut Upgrade (40)" },
+  { id: "g_seeds_1", group: "Upgrades", label: "Bullet Bag Upgrade — Shooting Gallery" },
+  { id: "g_seeds_2", group: "Upgrades", label: "Bullet Bag Upgrade — Lost Woods Target" },
+  { id: "g_bombbag_30", group: "Upgrades", label: "Bomb Bag Upgrade (30)" },
+  { id: "g_bombbag_40", group: "Upgrades", label: "Bomb Bag Upgrade (40)" },
+  { id: "g_beans", group: "Items", label: "Magic Beans" },
+  { id: "g_wallet_adult", group: "Upgrades", label: "Adult Wallet (200)" },
+  { id: "g_agony", group: "Items", label: "Stone of Agony" },
+  { id: "g_wallet_giant", group: "Upgrades", label: "Giant's Wallet (500)" },
+  { id: "g_master_sword", group: "Equipment", label: "Master Sword (be adult)" },
+  { id: "g_hookshot", group: "Items", label: "Hookshot" },
+  { id: "g_goron_tunic", group: "Equipment", label: "Goron Tunic" },
+  { id: "g_bow", group: "Items", label: "Fairy Bow" },
+  { id: "g_hammer", group: "Items", label: "Megaton Hammer" },
+  { id: "g_iron_boots", group: "Equipment", label: "Iron Boots" },
+  { id: "g_zora_tunic", group: "Equipment", label: "Zora Tunic" },
+  { id: "g_longshot", group: "Items", label: "Longshot" },
+  { id: "g_lens", group: "Items", label: "Lens of Truth" },
+  { id: "g_hover_boots", group: "Equipment", label: "Hover Boots" },
+  { id: "g_gerudo_card", group: "Items", label: "Gerudo Membership Card" },
+  { id: "g_silver_gauntlets", group: "Equipment", label: "Silver Gauntlets" },
+  { id: "g_mirror_shield", group: "Equipment", label: "Mirror Shield" },
+  { id: "g_golden_scale", group: "Equipment", label: "Golden Scale" },
+  { id: "g_quiver_40", group: "Upgrades", label: "Quiver Upgrade (40)" },
+  { id: "g_quiver_50", group: "Upgrades", label: "Quiver Upgrade (50)" },
+  { id: "g_fire_arrows", group: "Items", label: "Fire Arrows" },
+  { id: "g_ice_arrows", group: "Items", label: "Ice Arrows" },
+  { id: "g_light_arrows", group: "Items", label: "Light Arrows" },
+  { id: "g_golden_gauntlets", group: "Equipment", label: "Golden Gauntlets" },
+  { id: "g_giants_knife", group: "Equipment", label: "Giant's Knife (optional)" },
+  { id: "g_magic", group: "Items", label: "Magic Meter" },
+  { id: "g_double_magic", group: "Items", label: "Double Magic Meter" },
+  { id: "g_double_defense", group: "Items", label: "Double Defense" },
+  { id: "g_farore", group: "Items", label: "Farore's Wind" },
+  { id: "g_nayru", group: "Items", label: "Nayru's Love" },
+  { id: "g_biggoron", group: "Equipment", label: "Biggoron's Sword" },
+  { id: "g_bombchus", group: "Items", label: "Bombchus (40 token reward)" },
+  { id: "g_huge_rupee", group: "Items", label: "Huge Rupee (100 token reward)" },
+  { id: "g_tokens_40", group: "Items", label: "40 Gold Skulltula tokens", how: "Ticks itself when you have ticked 40 Skulltulas, or tick it by hand." },
+  { id: "g_tokens_100", group: "Items", label: "100 Gold Skulltula tokens", how: "Ticks itself when you have ticked 100 Skulltulas, or tick it by hand." },
+  { id: "g_skull_mask", group: "Items", label: "Skull Mask (borrowed)", how: "Child Mask Trading: sell the Keaton Mask first, then borrow the Skull Mask from the Happy Mask Shop." },
+  { id: "g_mask_truth", group: "Items", label: "Mask of Truth" },
+  { id: "g_tokens_10", group: "Items", label: "10 Gold Skulltula tokens", how: "Ticks itself when you have ticked 10 Skulltulas, or tick it by hand." },
+  { id: "g_tokens_20", group: "Items", label: "20 Gold Skulltula tokens", how: "Ticks itself when you have ticked 20 Skulltulas, or tick it by hand." },
+  { id: "g_tokens_50", group: "Items", label: "50 Gold Skulltula tokens", how: "Ticks itself when you have ticked 50 Skulltulas, or tick it by hand." },
+  { id: "g_tokens_30", group: "Items", label: "30 Gold Skulltula tokens", how: "Ticks itself when you have ticked 30 Skulltulas, or tick it by hand." },
+  { id: "g_dins_fire", group: "Items", label: "Din's Fire" },
+  { id: "g_epona", group: "Items", label: "Epona (horse)" },
+  { id: "g_bottle_1", group: "Bottles", label: "Bottle: Ruto's Letter" },
+  { id: "g_bottle_2", group: "Bottles", label: "Bottle: Super Cuccos" },
+  { id: "g_bottle_3", group: "Bottles", label: "Bottle: Anju's Cuccos" },
+  { id: "g_bottle_4", group: "Bottles", label: "Bottle: Big Poes" },
+  { id: "g_lullaby", group: "Songs", label: "Zelda's Lullaby" },
+  { id: "g_epona_song", group: "Songs", label: "Epona's Song" },
+  { id: "g_saria", group: "Songs", label: "Saria's Song" },
+  { id: "g_sun", group: "Songs", label: "Sun's Song" },
+  { id: "g_time", group: "Songs", label: "Song of Time" },
+  { id: "g_storms", group: "Songs", label: "Song of Storms" },
+  { id: "g_minuet", group: "Songs", label: "Minuet of Forest" },
+  { id: "g_bolero", group: "Songs", label: "Bolero of Fire" },
+  { id: "g_serenade", group: "Songs", label: "Serenade of Water" },
+  { id: "g_requiem", group: "Songs", label: "Requiem of Spirit" },
+  { id: "g_nocturne", group: "Songs", label: "Nocturne of Shadow" },
+  { id: "g_prelude", group: "Songs", label: "Prelude of Light" },
+  { id: "g_scarecrow", group: "Songs", label: "Scarecrow's Song" },
+  { id: "g_gohma", group: "Bosses beaten", label: "Queen Gohma (Deku Tree)" },
+  { id: "g_dodongo", group: "Bosses beaten", label: "King Dodongo (Dodongo's Cavern)" },
+  { id: "g_barinade", group: "Bosses beaten", label: "Barinade (Jabu-Jabu)" },
+  { id: "g_phantom_ganon", group: "Bosses beaten", label: "Phantom Ganon (Forest Temple)" },
+  { id: "g_volvagia", group: "Bosses beaten", label: "Volvagia (Fire Temple)" },
+  { id: "g_morpha", group: "Bosses beaten", label: "Morpha (Water Temple)" },
+  { id: "g_bongo", group: "Bosses beaten", label: "Bongo Bongo (Shadow Temple)" },
+  { id: "g_twinrova", group: "Bosses beaten", label: "Twinrova (Spirit Temple)" }
+];
+
+// Any one of the four bottles
+const BOTTLE = ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"];
+
+const ITEMS = [
+  { id: "hc1", type: "container", age: "child", tod: "any", region: "Kokiri Forest",
+    title: "Deku Tree — Queen Gohma Heart Container",
+    requiresGear: ["g_kokiri_sword", "g_deku_shield"],
+    req: "Mido blocks the way to the Deku Tree until you have both the sword and the shield equipped. You get the Fairy Slingshot inside and need it for the boss.",
+    guide: "https://www.thonky.com/ocarina-of-time/inside-deku-tree",
+    desc: "Clear the Deku Tree and defeat Queen Gohma, then pick up the Heart Container she leaves behind.",
+    steps: [
+      "Equip the Kokiri Sword and Deku Shield and talk to Mido in Kokiri Forest so he lets you pass to the Deku Tree.",
+      "Inside the Deku Tree, get the Dungeon Map, then the Fairy Slingshot, then the Compass.",
+      "Work down through the tree to the boss room. Look up at Gohma's orange eye with C-Up to start the fight.",
+      "When her eye turns red, stun her with the Slingshot, then hit the eye with your sword. When she climbs to the ceiling, shoot the eye as it turns red and attack again.",
+      "Pick up the Heart Container before you step into the blue light."
+    ]
+  },
+  { id: "hc2", type: "container", age: "child", tod: "any", region: "Death Mountain",
+    title: "Dodongo's Cavern — King Dodongo Heart Container",
+    requiresGear: ["g_lullaby", "g_saria", "g_bracelet", "g_slingshot"],
+    req: "Child. Zelda's Lullaby and Saria's Song open the way here (not yet checked against a source). You get the Bomb Bag inside.",
+    guide: "https://www.thonky.com/ocarina-of-time/dodongos-cavern",
+    desc: "Defeat King Dodongo in Dodongo's Cavern on Death Mountain Trail.",
+    steps: [
+      "Work through Dodongo's Cavern to the boss: from the last room, drop a bomb on the dark spot in the floor and fall into the hole.",
+      "When King Dodongo opens his mouth, throw a bomb in, then slash his face with your sword.",
+      "When he rolls, step down onto the slope toward the lava so he goes past, follow him and repeat.",
+      "Pick up the Heart Container before you step into the blue light."
+    ]
+  },
+  { id: "hc3", type: "container", age: "child", tod: "any", region: "Zora's Domain",
+    title: "Jabu-Jabu's Belly — Barinade Heart Container",
+    requiresGear: ["g_lullaby", "g_bombs", "g_bottle_1", "g_slingshot"],
+    req: "Child. You need Ruto's Letter bottle to get past King Zora and a fish in the bottle for Lord Jabu-Jabu. You get the Boomerang inside.",
+    guide: "https://www.thonky.com/ocarina-of-time/jabu-jabus-belly",
+    desc: "Defeat Barinade inside Lord Jabu-Jabu.",
+    steps: [
+      "Show Ruto's Letter to King Zora, then feed Lord Jabu-Jabu a fish from your bottle in Zora's Fountain.",
+      "At the boss, use the Boomerang to cut all three tentacles holding Barinade to the ceiling.",
+      "Kill the floating baris with the Boomerang, stun Barinade with it and finish the rest of the baris.",
+      "Stun Barinade with the Boomerang and slash it. Repeat until it dies.",
+      "Pick up the Heart Container before you step into the blue light."
+    ]
+  },
+  { id: "hc4", type: "container", age: "adult", tod: "any", region: "Sacred Forest Meadow",
+    title: "Forest Temple — Phantom Ganon Heart Container",
+    requiresGear: ["g_master_sword", "g_saria", "g_hookshot"],
+    req: "Adult. You get the Fairy Bow inside and need it for the boss.",
+    guide: "https://www.thonky.com/ocarina-of-time/forest-temple",
+    desc: "Defeat Phantom Ganon in the Forest Temple.",
+    steps: [
+      "Clear the Forest Temple to the boss room, walk to the middle of the platform and turn back so the bars close.",
+      "Stand on a small Triforce mark at the edge and shoot the real horse coming out of a painting (the one wrapped in purple light) with arrows.",
+      "When he floats, bat his energy balls back with your sword until one hits him, then slash him on the ground.",
+      "Pick up the Heart Container before you step into the blue light."
+    ]
+  },
+  { id: "hc5", type: "container", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Fire Temple — Volvagia Heart Container",
+    requiresGear: ["g_master_sword", "g_phantom_ganon", "g_bombs", "g_hookshot", "g_goron_tunic", "g_bow"],
+    req: "Adult. You get the Megaton Hammer inside and need it for the boss. Stricter than the game: the Fire Temple can be done before the Forest Temple, but Phantom Ganon is required here. Stricter than the game: Phantom Ganon is listed although the Fire Temple can be done first. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://www.thonky.com/ocarina-of-time/fire-temple",
+    desc: "Defeat Volvagia in the Fire Temple.",
+    steps: [
+      "Clear the Fire Temple, then jump across to the platform with nine holes and walk to its middle.",
+      "Stand near a corner so you can see every hole. When the head pops up, hit it with the Megaton Hammer, then with your sword or the hammer.",
+      "When Volvagia flies, avoid the fire breath and move away from the shadows of falling rocks. Repeat until it dies.",
+      "Pick up the Heart Container before you step into the blue light."
+    ]
+  },
+  { id: "hc6", type: "container", age: "adult", tod: "any", region: "Lake Hylia",
+    title: "Water Temple — Morpha Heart Container",
+    requiresGear: ["g_master_sword", "g_iron_boots", "g_hookshot", "g_zora_tunic", "g_lullaby", "g_bow", "g_bombs", ["g_dins_fire", "g_fire_arrows"], "g_magic"],
+    req: "Adult. You get the Longshot inside and need it for the boss. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://www.thonky.com/ocarina-of-time/water-temple",
+    desc: "Defeat Morpha in the Water Temple.",
+    steps: [
+      "Clear the Water Temple and jump onto one of the platforms in the boss pool.",
+      "Climb onto the ledge around the pool and stand in a corner, where the tentacles cannot grab you.",
+      "Pull the core out of the water with the Longshot, trap it in a corner if you can, and slash it. Repeat until Morpha dies.",
+      "Pick up the Heart Container next to the warp in the pool before you leave."
+    ]
+  },
+  { id: "hc7", type: "container", age: "adult", tod: "any", region: "Kakariko Village",
+    title: "Shadow Temple — Bongo Bongo Heart Container",
+    requiresGear: ["g_master_sword", "g_nocturne", ["g_dins_fire", "g_fire_arrows"], "g_lens", "g_bow", "g_hookshot", "g_magic", "g_iron_boots", "g_longshot", "g_bombs", "g_lullaby"],
+    req: "Adult. Din's Fire (or Fire Arrows) lights the torches to get in. You get the Hover Boots inside and need them to reach the boss. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://www.thonky.com/ocarina-of-time/shadow-temple",
+    desc: "Defeat Bongo Bongo in the Shadow Temple.",
+    steps: [
+      "Clear the Shadow Temple, cross the last invisible platforms with the Hover Boots and Lens of Truth, and drop down the hole.",
+      "Stay at the edge of the drum so you do not bounce. Shoot each open hand to stun both.",
+      "Turn on the Lens of Truth, shoot Bongo Bongo's eye with an arrow, then run in and slash the eye. Repeat.",
+      "Pick up the Heart Container before you step into the blue light."
+    ]
+  },
+  { id: "hc8", type: "container", age: "adult", tod: "any", region: "Desert Colossus",
+    title: "Spirit Temple — Twinrova Heart Container",
+    requiresGear: ["g_master_sword", "g_requiem", "g_silver_gauntlets", "g_hookshot", "g_lullaby", "g_bow", "g_bombs"],
+    req: "Adult, but part of the temple is done as child first. You get the Mirror Shield inside and need it for the boss. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://www.thonky.com/ocarina-of-time/spirit-temple-adult",
+    desc: "Defeat Twinrova in the Spirit Temple.",
+    steps: [
+      "Clear the Spirit Temple to Twinrova.",
+      "Phase 1: hold R and angle your shield with the control stick to reflect one witch's beam into the other (fire into ice, ice into fire). Do not reflect it into the floor.",
+      "Phase 2: absorb three blasts of the same element in a row with the Mirror Shield and sidestep the other kind. Then let go of targeting, hold R and aim the stored beam at Twinrova.",
+      "When Twinrova falls, slash her. Repeat until she is beaten.",
+      "Pick up the Heart Container before you step into the blue light."
+    ]
+  },
+  { id: "s1", type: "song", age: "child", tod: "day", region: "Hyrule Castle",
+    title: "Zelda's Lullaby",
+    requiresGear: ["g_gohma", "g_ocarina"],
+    req: "Child. You must crawl into the castle drain during the day.",
+    guide: "https://www.thonky.com/ocarina-of-time/leaving-the-forest",
+    desc: "Meet Princess Zelda in the castle courtyard; Impa then teaches you the song. N64 buttons: C-Left, C-Up, C-Right, C-Left, C-Up, C-Right.",
+    steps: [
+      "At Hyrule Castle, talk to Malon by the vines to get the Weird Egg, and set it to a C button.",
+      "Climb the vines beside Malon, follow the ledge over the arch, and get past the guards to the sleeping man (Talon). Wait for sunrise so the egg hatches.",
+      "Use the Chicken to wake Talon. Push one crate off the ledge, stack the other on it, jump to the drain hole and crawl in during the day.",
+      "Sneak past the courtyard guards and talk to Zelda. She gives you her letter.",
+      "On the way out, Impa teaches you Zelda's Lullaby: C-Left, C-Up, C-Right, C-Left, C-Up, C-Right."
+    ]
+  },
+  { id: "s2", type: "song", age: "child", tod: "any", region: "Lon Lon Ranch",
+    title: "Epona's Song",
+    requiresGear: ["g_ocarina", "g_lullaby"],
+    req: "Child. Malon is at the ranch after you have woken Talon.",
+    guide: "https://www.thonky.com/ocarina-of-time/ocarina-songs",
+    desc: "Learned from Malon at Lon Lon Ranch. N64 buttons: C-Up, C-Left, C-Right, C-Up, C-Left, C-Right.",
+    steps: [
+      "Go to Lon Lon Ranch as child and talk to Malon until she offers to sing together.",
+      "Take out your Ocarina near her and play to learn Epona's Song: C-Up, C-Left, C-Right, C-Up, C-Left, C-Right."
+    ]
+  },
+  { id: "s3", type: "song", age: "child", tod: "any", region: "Sacred Forest Meadow",
+    title: "Saria's Song",
+    requiresGear: ["g_ocarina", "g_lullaby"],
+    req: "Child, after meeting Zelda.",
+    guide: "https://www.thonky.com/ocarina-of-time/saria-revisited",
+    desc: "Learned from Saria in the Sacred Forest Meadow, past the Lost Woods. N64 buttons: C-Down, C-Right, C-Left, C-Down, C-Right, C-Left.",
+    steps: [
+      "Go through the Lost Woods to the Sacred Forest Meadow and defeat the Wolfos that appears.",
+      "Follow the path through the maze, kill the two Mad Scrubs and climb the stairs to Saria.",
+      "Agree to play with Saria: C-Down, C-Right, C-Left, C-Down, C-Right, C-Left."
+    ]
+  },
+  { id: "s4", type: "song", age: "child", tod: "any", region: "Kakariko Village",
+    title: "Sun's Song",
+    requiresGear: ["g_ocarina", "g_lullaby"],
+    req: "Zelda's Lullaby opens the Royal Family's Tomb.",
+    guide: "https://www.thonky.com/ocarina-of-time/kakariko-village",
+    desc: "Written on the wall inside the Royal Family's Tomb at the back of Kakariko Graveyard. N64 buttons: C-Right, C-Down, C-Up, C-Right, C-Down, C-Up.",
+    steps: [
+      "Go to the large grave at the back of Kakariko Graveyard, stand on the Triforce mark and play Zelda's Lullaby.",
+      "Drop into the opening, go to the back room and read the wall to learn Sun's Song: C-Right, C-Down, C-Up, C-Right, C-Down, C-Up."
+    ]
+  },
+  { id: "s5", type: "song", age: "child", tod: "any", region: "Hyrule Castle Town",
+    title: "Song of Time",
+    requiresGear: ["g_ocarina", "g_gohma", "g_dodongo", "g_barinade"],
+    req: "Child, after you have all three Spiritual Stones.",
+    guide: "https://www.thonky.com/ocarina-of-time/before-temple-time",
+    desc: "Zelda throws you the Ocarina of Time as she escapes; picking it up teaches the song. N64 buttons: C-Right, A, C-Down, C-Right, A, C-Down.",
+    steps: [
+      "With all three Spiritual Stones, walk to the drawbridge of Hyrule Castle Town and watch the scene.",
+      "Jump into the moat to the right of the drawbridge and dive for the Ocarina of Time.",
+      "Watch the scene to learn the Song of Time: C-Right, A, C-Down, C-Right, A, C-Down."
+    ]
+  },
+  { id: "s6", type: "song", age: "adult", tod: "any", region: "Kakariko Village",
+    title: "Song of Storms",
+    requiresGear: ["g_ocarina", "g_master_sword"],
+    req: "Adult.",
+    guide: "https://www.thonky.com/ocarina-of-time/ocarina-songs",
+    desc: "Learned from the man in the Kakariko windmill. N64 buttons: A, C-Down, C-Up, A, C-Down, C-Up.",
+    steps: [
+      "As adult, go into the Kakariko windmill and approach the angry man.",
+      "Take out your Ocarina; he teaches you the Song of Storms: A, C-Down, C-Up, A, C-Down, C-Up."
+    ]
+  },
+  { id: "s7", type: "song", age: "adult", tod: "any", region: "Sacred Forest Meadow",
+    title: "Minuet of Forest",
+    requiresGear: ["g_master_sword", "g_saria"],
+    req: "Adult. Warps to the Sacred Forest Meadow.",
+    guide: "https://www.thonky.com/ocarina-of-time/temple-of-time",
+    desc: "Taught by Sheik outside the Forest Temple. N64 buttons: A, C-Up, C-Left, C-Right, C-Left, C-Right.",
+    steps: [
+      "In the Lost Woods, play Saria's Song for Mido so he lets you pass.",
+      "In the Sacred Forest Meadow, get behind the giant Moblin and slash its legs until it falls.",
+      "Climb the stairs; Sheik teaches you the Minuet of Forest: A, C-Up, C-Left, C-Right, C-Left, C-Right."
+    ]
+  },
+  { id: "s8", type: "song", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Bolero of Fire",
+    requiresGear: ["g_master_sword", "g_hookshot", "g_bombs"],
+    req: "Adult. Warps to Death Mountain Crater.",
+    guide: "https://www.thonky.com/ocarina-of-time/ocarina-songs",
+    desc: "Taught by Sheik at the broken bridge in Death Mountain Crater. N64 buttons: C-Down, A, C-Down, A, C-Right, C-Down, C-Right, C-Down.",
+    steps: [
+      "Get the Hookshot, then stop the rolling Goron in Goron City with a bomb and ask him about the dragon and the Gorons.",
+      "In Darunia's room, pull the statue away from the wall and go through the passage into Death Mountain Crater.",
+      "Hookshot across the broken bridge; Sheik teaches you the Bolero of Fire: C-Down, A, C-Down, A, C-Right, C-Down, C-Right, C-Down."
+    ]
+  },
+  { id: "s9", type: "song", age: "adult", tod: "any", region: "Zora's Domain",
+    title: "Serenade of Water",
+    requiresGear: ["g_master_sword", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"]],
+    req: "Adult. Warps to Lake Hylia. Take an empty bottle: Blue Fire is needed to get through the Ice Cavern.",
+    guide: "https://www.thonky.com/ocarina-of-time/ocarina-songs",
+    desc: "Taught by Sheik in the Ice Cavern. N64 buttons: A, C-Down, C-Right, C-Right, C-Left.",
+    steps: [
+      "Go to Zora's Fountain, behind King Zora's throne, and jump across the ice to the Ice Cavern.",
+      "Clear the Ice Cavern until Sheik appears and teaches you the Serenade of Water: A, C-Down, C-Right, C-Right, C-Left."
+    ]
+  },
+  { id: "s10", type: "song", age: "adult", tod: "any", region: "Desert Colossus",
+    title: "Requiem of Spirit",
+    requiresGear: ["g_master_sword", "g_gerudo_card", "g_hover_boots", "g_lens", "g_magic"],
+    req: "Adult. Free the carpenters at Gerudo Fortress first. The Lens of Truth for crossing the wasteland is not yet checked against a source. Warps to the Desert Colossus. Stricter than the game: the Longshot can also cross the quicksand instead of the Hover Boots.",
+    guide: "https://www.thonky.com/ocarina-of-time/ocarina-songs",
+    desc: "Taught by Sheik at the Desert Colossus. N64 buttons: A, C-Down, A, C-Right, C-Down, A.",
+    steps: [
+      "Rescue all the carpenters at Gerudo Fortress.",
+      "Cross the Haunted Wasteland to the Desert Colossus.",
+      "Go into the temple and walk back out; Sheik teaches you the Requiem of Spirit: A, C-Down, A, C-Right, C-Down, A."
+    ]
+  },
+  { id: "s11", type: "song", age: "adult", tod: "any", region: "Kakariko Village",
+    title: "Nocturne of Shadow",
+    requiresGear: ["g_master_sword", "g_phantom_ganon", "g_volvagia", "g_morpha"],
+    req: "Adult. Thonky names the Water Temple; the Forest and Fire Temples are also required here to be strict. Warps to Kakariko Graveyard. The GameFAQs walkthrough also names only the Water Temple.",
+    guide: "https://www.thonky.com/ocarina-of-time/ocarina-songs",
+    desc: "Taught by Sheik in Kakariko Village. N64 buttons: C-Left, C-Right, C-Right, A, C-Left, C-Right, C-Down.",
+    steps: [
+      "After the Forest, Fire and Water Temples, enter Kakariko Village.",
+      "After the scene, Sheik teaches you the Nocturne of Shadow: C-Left, C-Right, C-Right, A, C-Left, C-Right, C-Down."
+    ]
+  },
+  { id: "s12", type: "song", age: "adult", tod: "any", region: "Temple of Time",
+    title: "Prelude of Light",
+    requiresGear: ["g_master_sword", "g_phantom_ganon"],
+    req: "Adult, after the Forest Temple. Warps to the Temple of Time.",
+    guide: "https://www.thonky.com/ocarina-of-time/ocarina-songs",
+    desc: "Taught by Sheik in the Temple of Time. N64 buttons: C-Up, C-Right, C-Up, C-Right, C-Left, C-Up.",
+    steps: [
+      "After the Forest Temple, go to the Temple of Time and walk toward the Master Sword pedestal.",
+      "Sheik teaches you the Prelude of Light: C-Up, C-Right, C-Up, C-Right, C-Left, C-Up."
+    ]
+  },
+  { id: "s13", type: "song", age: "either", tod: "any", region: "Lake Hylia",
+    title: "Scarecrow's Song",
+    requiresGear: ["g_ocarina", "g_master_sword"],
+    req: "Done twice: first as child, then as adult. You make up the 8 notes yourself, so write them down.",
+    guide: "https://www.thonky.com/ocarina-of-time/zora-domain",
+    desc: "A tune you compose for Bonooru the scarecrow at Lake Hylia. Playing it where Navi turns green summons Pierre, whom you can Hookshot to.",
+    steps: [
+      "Child: on the east shore of Lake Hylia, use your Ocarina near Bonooru (the lower scarecrow) and play any eight notes. Pauses and note length are recorded.",
+      "Adult: return to Bonooru and play exactly the same eight notes.",
+      "From now on, play it where Navi turns green to make Pierre appear."
+    ]
+  },
+  { id: "b1", type: "bottle", age: "child", tod: "any", region: "Lake Hylia",
+    title: "Bottle — Ruto's Letter",
+    requiresGear: ["g_lullaby", "g_bombs", "g_silver_scale"],
+    req: "Child. You keep the empty bottle after showing the letter to King Zora.",
+    guide: "https://www.thonky.com/ocarina-of-time/list-of-bottles",
+    desc: "The bottle holding Princess Ruto's letter, on the bottom of Lake Hylia.",
+    steps: [
+      "With the Silver Scale, dive through the underwater passage in Zora's Domain to Lake Hylia.",
+      "Dive to the bubbling spot on the lake bed and pick up the bottle with Ruto's Letter.",
+      "Show the letter to King Zora in Zora's Domain. The bottle is now empty and yours."
+    ]
+  },
+  { id: "b2", type: "bottle", age: "child", tod: "any", region: "Lon Lon Ranch",
+    title: "Bottle — Talon's Super Cuccos",
+    requiresGear: ["g_lullaby"],
+    req: "Child. The game costs 10 Rupees.",
+    guide: "https://www.thonky.com/ocarina-of-time/list-of-bottles",
+    desc: "Win Talon's Super Cucco game in the house at Lon Lon Ranch.",
+    steps: [
+      "Go into the big house at Lon Lon Ranch and talk to Talon.",
+      "Throw all the Cuccos into the corner at the foot of the stairs before you start picking.",
+      "Find the three Super Cuccos in time. Talon gives you a bottle."
+    ]
+  },
+  { id: "b3", type: "bottle", age: "child", tod: "any", region: "Kakariko Village",
+    title: "Bottle — Anju's Cuccos",
+    requiresGear: ["g_gohma"],
+    req: "Child.",
+    guide: "https://www.thonky.com/ocarina-of-time/kakariko-village",
+    desc: "Return all seven of Anju's Cuccos to her pen in Kakariko Village.",
+    steps: [
+      "Talk to the Cucco Lady (Anju) in the south part of Kakariko Village.",
+      "Find all seven Cuccos and throw each one into the pen. Carrying a Cucco lets you glide to places you cannot jump to.",
+      "Talk to Anju again for the bottle."
+    ]
+  },
+  { id: "b4", type: "bottle", age: "adult", tod: "any", region: "Hyrule Castle Town",
+    title: "Bottle — 10 Big Poes",
+    requiresGear: ["g_master_sword", "g_epona", "g_bow", ["g_bottle_1", "g_bottle_2", "g_bottle_3"]],
+    req: "Adult. You need one of the other bottles empty to carry each Big Poe.",
+    guide: "https://www.thonky.com/ocarina-of-time/big-poe-locations",
+    desc: "Sell all ten Big Poes from Hyrule Field to the collector in the guardhouse.",
+    steps: [
+      "Ride Epona around Hyrule Field. Big Poes fly straight away from you; ordinary Poes circle.",
+      "Shoot each Big Poe twice with arrows, then collect its soul in an empty bottle.",
+      "Sell it in the guardhouse just inside the Hyrule Castle Town drawbridge (50 Rupees and 100 points).",
+      "After the tenth Big Poe the collector gives you a bottle."
+    ]
+  },
+  { id: "e1", type: "gear", age: "child", tod: "any", region: "Kokiri Forest",
+    title: "Kokiri Sword",
+    requiresGear: [],
+    req: "None.",
+    guide: "https://www.thonky.com/ocarina-of-time/reach-the-deku-tree",
+    desc: "Your first sword, hidden in Kokiri Forest. Mido will not let you pass without it.",
+    steps: [
+      "Find the small hole in the wall at the south-west corner of Kokiri Forest and crawl through.",
+      "Follow the maze, keeping behind the rolling boulder, to the big chest and open it.",
+      "Equip it: press Start, move to the Equipment screen with Z or R."
+    ]
+  },
+  { id: "e2", type: "gear", age: "child", tod: "any", region: "Kokiri Forest",
+    title: "Deku Shield",
+    requiresGear: [],
+    req: "Costs 40 Rupees. It burns if touched by fire.",
+    guide: "https://www.thonky.com/ocarina-of-time/reach-the-deku-tree",
+    desc: "Bought at the Kokiri Shop.",
+    steps: [
+      "Collect 40 Rupees around Kokiri Forest.",
+      "Buy the Deku Shield at the Kokiri Shop and equip it."
+    ]
+  },
+  { id: "e3", type: "gear", age: "either", tod: "any", region: "Hyrule Castle Town",
+    title: "Hylian Shield",
+    requiresGear: ["g_gohma"],
+    req: "80 Rupees at the Bazaar in the south-east corner of the market (GameFAQs walkthrough). Also sold in Kakariko as adult.",
+    guide: "https://www.thonky.com/ocarina-of-time/leaving-the-forest",
+    desc: "A metal shield that does not burn.",
+    steps: [
+      "Buy the Hylian Shield and equip it."
+    ]
+  },
+  { id: "e4", type: "gear", age: "child", tod: "any", region: "Kokiri Forest",
+    title: "Fairy Slingshot",
+    requiresGear: ["g_kokiri_sword", "g_deku_shield"],
+    req: "Inside the Deku Tree. Floor and orientation of the chest: unconfirmed.",
+    guide: "https://www.thonky.com/ocarina-of-time/inside-deku-tree",
+    desc: "The Deku Tree's treasure.",
+    steps: [
+      "Enter the Deku Tree and get the Dungeon Map.",
+      "Jump across the falling stone to the far ledge (climb the vines to retry) and open the chest."
+    ]
+  },
+  { id: "e5", type: "gear", age: "child", tod: "any", region: "Kokiri Forest",
+    title: "Fairy Ocarina",
+    requiresGear: ["g_gohma"],
+    req: "None beyond beating Queen Gohma.",
+    guide: "https://www.thonky.com/ocarina-of-time/leaving-the-forest",
+    desc: "Saria's parting gift. The Ocarina of Time replaces it when you learn the Song of Time.",
+    steps: [
+      "After Queen Gohma, talk to Mido so he moves, and leave the forest by the far exit.",
+      "Saria gives you the Fairy Ocarina on the bridge."
+    ]
+  },
+  { id: "e6", type: "gear", age: "child", tod: "any", region: "Death Mountain",
+    title: "Goron's Bracelet",
+    requiresGear: ["g_lullaby", "g_saria"],
+    req: "Needed to pick up the Bomb Flowers. The condition with Darunia is not yet checked against a source.",
+    guide: "https://www.thonky.com/ocarina-of-time/death-mountain-trail",
+    desc: "Given in Goron City; it lets you pick up Bomb Flowers.",
+    steps: [
+      "In Goron City, play Saria's Song for Darunia to cheer him up.",
+      "He gives you the bracelet."
+    ]
+  },
+  { id: "e7", type: "gear", age: "child", tod: "any", region: "Death Mountain",
+    title: "Bomb Bag",
+    requiresGear: ["g_lullaby", "g_saria", "g_bracelet", "g_slingshot"],
+    req: "Inside Dodongo's Cavern. Floor and orientation of the chest: unconfirmed.",
+    guide: "https://www.thonky.com/ocarina-of-time/dodongos-cavern",
+    desc: "The treasure of Dodongo's Cavern.",
+    steps: [
+      "In Dodongo's Cavern, past the Lizalfos, walk around the Armos platform (do not touch them), pull or pass the statue in front of the ladder, climb up, step on the switch and take the door.",
+      "Cross the bridge, get past the blade traps below, pull the block out of the wall, climb onto it and up to the ledge, then blow the wall at the top of the ladder with a Bomb Flower.",
+      "Shoot the eye switch ahead, follow the path and defeat the two Lizalfos.",
+      "Shoot the eye switches and cross the platforms to the big chest with the Bomb Bag (the end of this stretch is summarised; floor and orientation unconfirmed)."
+    ]
+  },
+  { id: "e8", type: "gear", age: "child", tod: "any", region: "Zora's Domain",
+    title: "Boomerang",
+    requiresGear: ["g_lullaby", "g_bombs", "g_bottle_1", "g_slingshot"],
+    req: "Inside Jabu-Jabu's Belly. Floor and orientation of the chest: unconfirmed.",
+    guide: "https://www.thonky.com/ocarina-of-time/jabu-jabus-belly",
+    desc: "Found inside Lord Jabu-Jabu; needed for Barinade and many Gold Skulltulas.",
+    steps: [
+      "In Jabu-Jabu's Belly, find Princess Ruto and carry her: raise the water with the switch, swim to her, then wait for it to drop and throw her across the gap.",
+      "Shoot the hanging switch with the Slingshot and carry Ruto through the door; ride the platform up and go back to the room where you first found her.",
+      "Keep close to the right wall past the holes, take the right path at the split, and step on the floor switch while holding Ruto to open the door.",
+      "Put Ruto down, kill all the Stingers to make the chest appear and take the Boomerang. Floor and orientation: unconfirmed."
+    ]
+  },
+  { id: "e9", type: "gear", age: "child", tod: "any", region: "Zora's Domain",
+    title: "Silver Scale",
+    requiresGear: ["g_lullaby", "g_bombs"],
+    req: "Lets you dive deeper.",
+    guide: "https://www.thonky.com/ocarina-of-time/zora-domain",
+    desc: "Prize from the diving game in Zora's Domain.",
+    steps: [
+      "Near King Zora's room, take the side cave to the Zora at the top of the waterfall and pay to play.",
+      "Dive and collect all five Rupees before time runs out: swim so your shadow is over a Rupee, then press A.",
+      "Talk to the Zora again for the Silver Scale."
+    ]
+  },
+  { id: "e10", type: "gear", age: "child", tod: "any", region: "Lost Woods",
+    title: "Deku Stick Upgrade (20)",
+    requiresGear: ["g_gohma"],
+    req: "Costs 40 Rupees.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Carry 20 Deku Sticks.",
+    steps: [
+      "Enter the Lost Woods and go left, then left again, to the far end.",
+      "Buy the upgrade from the Business Scrub."
+    ]
+  },
+  { id: "e11", type: "gear", age: "child", tod: "any", region: "Lost Woods",
+    title: "Deku Stick Upgrade (30)",
+    requiresGear: ["g_sticks_1", "g_skull_mask"],
+    req: "Wear the Skull Mask.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Carry 30 Deku Sticks.",
+    steps: [
+      "In the Lost Woods go right, left, right, left, left. Walk where the butterflies are to drop into a hidden hole.",
+      "Wear the Skull Mask and step to the edge of the ledge facing the scrubs."
+    ]
+  },
+  { id: "e12", type: "gear", age: "child", tod: "any", region: "Lost Woods",
+    title: "Deku Nut Upgrade (30)",
+    requiresGear: ["g_mask_truth"],
+    req: "⚠ MISSABLE on N64: if you receive the Poacher's Saw (adult trade sequence) before getting this, it is gone for good. Guides disagree whether this is the 30 or the 40 size.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Reward from the scrubs for showing them the Mask of Truth.",
+    steps: [
+      "In the Lost Woods go right, left, right, left, left and drop into the hole near the butterflies.",
+      "Wear the Mask of Truth, step to the ledge and approach the scrub leader."
+    ]
+  },
+  { id: "e13", type: "gear", age: "child", tod: "any", region: "Lost Woods",
+    title: "Deku Nut Upgrade (40)",
+    requiresGear: ["g_bombs"],
+    req: "Costs 40 Rupees. Guides give the 30 and 40 sizes of the two Nut upgrades the opposite way round.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "A second Deku Nut upgrade, sold in a grotto.",
+    steps: [
+      "In the Lost Woods, on the screen just below the Sacred Forest Meadow, bomb the boulder and drop into the hole.",
+      "Buy the upgrade from the Business Scrub."
+    ]
+  },
+  { id: "e14", type: "gear", age: "child", tod: "any", region: "Hyrule Castle Town",
+    title: "Bullet Bag Upgrade — Shooting Gallery",
+    requiresGear: ["g_gohma", "g_slingshot"],
+    req: "Child. Needs a perfect score. The two Bullet Bag upgrades can be done in either order.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Carry more Deku Seeds.",
+    steps: [
+      "Play the Shooting Gallery in Hyrule Castle Town as child and hit every target."
+    ]
+  },
+  { id: "e15", type: "gear", age: "child", tod: "any", region: "Lost Woods",
+    title: "Bullet Bag Upgrade — Lost Woods Target",
+    requiresGear: ["g_slingshot"],
+    req: "The two Bullet Bag upgrades can be done in either order.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Carry more Deku Seeds.",
+    steps: [
+      "Find the target hanging from a tree in the Lost Woods.",
+      "Shoot three bullseyes with the Slingshot."
+    ]
+  },
+  { id: "e16", type: "gear", age: "child", tod: "any", region: "Death Mountain",
+    title: "Bomb Bag Upgrade (30)",
+    requiresGear: ["g_dodongo", "g_bombs"],
+    req: "Guides disagree on which of the two bomb upgrades comes from where; this order is Thonky's.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "From the rolling Goron.",
+    steps: [
+      "In Goron City, throw a bomb so it explodes on the rolling Goron while he is in the tunnel at the back.",
+      "Talk to him."
+    ]
+  },
+  { id: "e17", type: "gear", age: "child", tod: "any", region: "Hyrule Castle Town",
+    title: "Bomb Bag Upgrade (40)",
+    requiresGear: ["g_bombbag_30"],
+    req: "Child. Costs Rupees to play.",
+    guide: "https://www.thonky.com/ocarina-of-time/before-temple-time",
+    desc: "A Bombchu Bowling prize.",
+    steps: [
+      "Play Bombchu Bowling in Hyrule Castle Town until you win the Bomb Bag."
+    ]
+  },
+  { id: "e18", type: "gear", age: "child", tod: "any", region: "Zora's River",
+    title: "Magic Beans",
+    requiresGear: ["g_gohma", "g_bombs"],
+    req: "Child. Bought one at a time, and each costs more than the last.",
+    guide: "https://www.thonky.com/ocarina-of-time/before-temple-time",
+    desc: "Plant them in soft soil as child; as adult they become moving platforms.",
+    steps: [
+      "Buy beans from the bean seller at the start of Zora's River.",
+      "Plant them in soft soil patches before becoming adult."
+    ]
+  },
+  { id: "e19", type: "gear", age: "either", tod: "any", region: "Kakariko Village",
+    title: "Adult Wallet (200)",
+    requiresGear: ["g_gohma", "g_tokens_10"],
+    req: "10 Gold Skulltula tokens.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Hold 200 Rupees.",
+    steps: [
+      "Go to the House of Skulltula in Kakariko Village and talk to the person who has been freed."
+    ]
+  },
+  { id: "e20", type: "gear", age: "either", tod: "any", region: "Kakariko Village",
+    title: "Stone of Agony",
+    requiresGear: ["g_gohma", "g_tokens_20"],
+    req: "20 Gold Skulltula tokens.",
+    guide: "https://www.thonky.com/ocarina-of-time/gold-skulltula-guide",
+    desc: "Alerts you to hidden secrets.",
+    steps: [
+      "Return to the House of Skulltula in Kakariko Village with 20 tokens."
+    ]
+  },
+  { id: "e21", type: "gear", age: "either", tod: "any", region: "Kakariko Village",
+    title: "Giant's Wallet (500)",
+    requiresGear: ["g_wallet_adult", "g_tokens_30"],
+    req: "30 Gold Skulltula tokens.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Hold 500 Rupees.",
+    steps: [
+      "Return to the House of Skulltula in Kakariko Village with 30 tokens."
+    ]
+  },
+  { id: "e22", type: "gear", age: "child", tod: "any", region: "Temple of Time",
+    title: "Master Sword (be adult)",
+    requiresGear: ["g_time", "g_gohma", "g_dodongo", "g_barinade"],
+    req: "All three Spiritual Stones and the Song of Time.",
+    guide: "https://www.thonky.com/ocarina-of-time/temple-of-time",
+    desc: "Taking it makes you adult.",
+    steps: [
+      "In the Temple of Time, stand on the red rug before the altar and play the Song of Time.",
+      "Walk through the Door of Time and take the Master Sword."
+    ]
+  },
+  { id: "e23", type: "gear", age: "adult", tod: "any", region: "Kakariko Village",
+    title: "Hookshot",
+    requiresGear: ["g_master_sword"],
+    req: "Win the race.",
+    guide: "https://www.thonky.com/ocarina-of-time/goron-city",
+    desc: "Dampé's prize.",
+    steps: [
+      "In Kakariko Graveyard, pull aside the far north-west gravestone and drop in.",
+      "Follow Dampé through the course and get through before the final door closes."
+    ]
+  },
+  { id: "e24", type: "gear", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Goron Tunic",
+    requiresGear: ["g_master_sword", "g_bombs"],
+    req: "Protects against heat.",
+    guide: "https://www.thonky.com/ocarina-of-time/goron-city",
+    desc: "From the rolling Goron.",
+    steps: [
+      "In Goron City, stop the rolling Goron with a bomb and talk to him."
+    ]
+  },
+  { id: "e25", type: "gear", age: "adult", tod: "any", region: "Sacred Forest Meadow",
+    title: "Fairy Bow",
+    requiresGear: ["g_master_sword", "g_saria", "g_hookshot"],
+    req: "Inside the Forest Temple. Floor and orientation of the chest: unconfirmed.",
+    guide: "https://www.thonky.com/ocarina-of-time/forest-temple",
+    desc: "The Forest Temple's treasure.",
+    steps: [
+      "In the Forest Temple, go through the locked door past the Wallmaster and down the stairs.",
+      "Defeat the Stalfos knights (do not leave the first one down too long) to get the Fairy Bow."
+    ]
+  },
+  { id: "e26", type: "gear", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Megaton Hammer",
+    requiresGear: ["g_master_sword", "g_phantom_ganon", "g_bombs", "g_hookshot", "g_goron_tunic", "g_bow"],
+    req: "Inside the Fire Temple. Floor and orientation of the chest: unconfirmed. Stricter than the game: Phantom Ganon is listed although the Fire Temple can be done first.",
+    guide: "https://www.thonky.com/ocarina-of-time/fire-temple",
+    desc: "The Fire Temple's treasure.",
+    steps: [
+      "Climb the fence and drop a bomb on the crystal switch below, then climb where the flames were.",
+      "Step on the switch past the Fire Keese, run up the narrow stairs and open the chest."
+    ]
+  },
+  { id: "e27", type: "gear", age: "adult", tod: "any", region: "Zora's Fountain",
+    title: "Iron Boots",
+    requiresGear: ["g_master_sword", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"]],
+    req: "Inside the Ice Cavern. Floor and orientation of the chest: unconfirmed. Take an empty bottle: Blue Fire is needed to get through the Ice Cavern.",
+    guide: "https://www.thonky.com/ocarina-of-time/ice-cavern",
+    desc: "Lets you sink and walk underwater.",
+    steps: [
+      "Collect the silver Rupees in the block-pushing room and take the exit that opens.",
+      "Defeat the White Wolfos and open the chest."
+    ]
+  },
+  { id: "e28", type: "gear", age: "adult", tod: "any", region: "Zora's Domain",
+    title: "Zora Tunic",
+    requiresGear: ["g_master_sword", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"]],
+    req: "Needs an empty bottle for Blue Fire.",
+    guide: "https://www.thonky.com/ocarina-of-time/ice-cavern",
+    desc: "Lets you breathe underwater.",
+    steps: [
+      "Catch Blue Fire in a bottle in the Ice Cavern.",
+      "Thaw King Zora in Zora's Domain with it; he gives you the tunic."
+    ]
+  },
+  { id: "e29", type: "gear", age: "adult", tod: "any", region: "Lake Hylia",
+    title: "Longshot",
+    requiresGear: ["g_master_sword", "g_iron_boots", "g_hookshot", "g_zora_tunic", "g_lullaby", "g_bow", "g_bombs", ["g_dins_fire", "g_fire_arrows"], "g_magic"],
+    req: "Inside the Water Temple. Floor and orientation of the chest: unconfirmed. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://www.thonky.com/ocarina-of-time/water-temple",
+    desc: "A longer Hookshot, from the Water Temple.",
+    steps: [
+      "Defeat Dark Link in the Water Temple.",
+      "Go through the north door and open the chest."
+    ]
+  },
+  { id: "e30", type: "gear", age: "child", tod: "any", region: "Kakariko Village",
+    title: "Lens of Truth",
+    requiresGear: ["g_storms", "g_lullaby", "g_phantom_ganon"],
+    req: "Child. First drain the well with the Song of Storms in the windmill, then drain the water inside with Zelda's Lullaby. Floor and orientation of the chest: unconfirmed. Going back to child Link needs the Forest Temple beaten first.",
+    guide: "https://www.thonky.com/ocarina-of-time/under-the-well",
+    desc: "Shows hidden things.",
+    steps: [
+      "As child, play the Song of Storms to the man in the windmill to drain the well. Equip a Hylian Shield if you have one.",
+      "Climb in, crawl through, go down the ladder and walk through the fake wall beside the skeleton.",
+      "Follow the shallow water round to the Triforce mark by the stone mouth and play Zelda's Lullaby to drain the pool.",
+      "Climb into the drained pool, open the chest for bombs and crawl through the hole behind it.",
+      "Let a hand grab you to bring out Dead Hand, break free, slash its face, repeat, then open the chest for the Lens of Truth."
+    ]
+  },
+  { id: "e31", type: "gear", age: "adult", tod: "any", region: "Kakariko Village",
+    title: "Hover Boots",
+    requiresGear: ["g_master_sword", "g_nocturne", ["g_dins_fire", "g_fire_arrows"], "g_lens", "g_hookshot", "g_magic"],
+    req: "Inside the Shadow Temple. Floor and orientation of the chest: unconfirmed.",
+    guide: "https://www.thonky.com/ocarina-of-time/shadow-temple",
+    desc: "Lets you walk on air for a moment.",
+    steps: [
+      "In the Shadow Temple, cross the first gap with the Hookshot, walk through the fake wall and turn the bird-skull statue to the true skull (the Lens shows which).",
+      "Get the map: use the Lens to find the fake portrait on the right and the fake walls beyond it.",
+      "Return to the skull room, turn right and go through the fake walls (straight ahead, right, left, straight) to the door.",
+      "Defeat Dead Hand (let a hand grab you, break free, slash its face) and open the chest for the Hover Boots. Floor and orientation: unconfirmed."
+    ]
+  },
+  { id: "e32", type: "gear", age: "adult", tod: "any", region: "Gerudo Valley",
+    title: "Gerudo Membership Card",
+    requiresGear: ["g_master_sword", ["g_epona", "g_longshot"]],
+    req: "Cross the broken bridge with Epona or the Longshot. The GameFAQs walkthrough shoots some guards with the Bow and escapes a cell with the Hookshot; both look optional.",
+    guide: "https://www.thonky.com/ocarina-of-time/carpenter-rescue",
+    desc: "Earned by freeing the carpenters; opens the rest of Gerudo Fortress.",
+    steps: [
+      "Get into Gerudo Fortress and free every carpenter, beating the guard in each cell.",
+      "After the last one you receive the card."
+    ]
+  },
+  { id: "e33", type: "gear", age: "child", tod: "any", region: "Desert Colossus",
+    title: "Silver Gauntlets",
+    requiresGear: ["g_master_sword", "g_requiem", "g_phantom_ganon", "g_boomerang"],
+    req: "Done as child (go back in time after learning the Requiem). Inside the Spirit Temple. Floor and orientation of the chest: unconfirmed. Going back to child Link needs the Forest Temple beaten first. You also pick up and use Bombchus inside. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://www.thonky.com/ocarina-of-time/spirit-temple-young",
+    desc: "Lets adult Link lift heavy blocks.",
+    steps: [
+      "As child in the Spirit Temple, bomb the Beamos and collect the five silver Rupees to light the torch, then light all the torches with a Deku Stick for a key.",
+      "Move the grey blocks until the sun block pulls out, push it into the sunlight and go through the door.",
+      "Climb the stairs, use the key and defeat the Iron Knuckle: hit it while its axe is stuck in the ground.",
+      "Go out the door behind its throne onto the statue's hand and open the chest for the Silver Gauntlets. Floor and orientation: unconfirmed."
+    ]
+  },
+  { id: "e34", type: "gear", age: "adult", tod: "any", region: "Desert Colossus",
+    title: "Mirror Shield",
+    requiresGear: ["g_master_sword", "g_requiem", "g_silver_gauntlets", "g_hookshot", "g_time", "g_lullaby", "g_hover_boots"],
+    req: "Inside the Spirit Temple. Floor and orientation of the chest: unconfirmed. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://www.thonky.com/ocarina-of-time/spirit-temple-adult",
+    desc: "Reflects light and magic.",
+    steps: [
+      "As adult in the Spirit Temple, in the big statue room use the Longshot or Hookshot target above the Armos, go up the stairs and through the locked door.",
+      "Bomb the Beamos, then deal with the Anubis (fire from the floor switch, Din's Fire or Fire Arrows; play the Song of Time where Navi turns green to reach the time block).",
+      "Get an Armos to hop onto the switch and slip through the south door before it jumps off.",
+      "Defeat the Iron Knuckle, go out the door behind its throne and open the big chest for the Mirror Shield. Floor and orientation: unconfirmed."
+    ]
+  },
+  { id: "e35", type: "gear", age: "adult", tod: "any", region: "Lake Hylia",
+    title: "Golden Scale",
+    requiresGear: ["g_master_sword", "g_silver_scale"],
+    req: "Fishing costs Rupees. The GameFAQs walkthrough reaches the adult fishing pond by riding the Lakeside Laboratory bean platform.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Dive even deeper.",
+    steps: [
+      "Fish at the Lake Hylia fishing pond as adult and catch the biggest fish, which swims near the big log in the middle."
+    ]
+  },
+  { id: "e36", type: "gear", age: "adult", tod: "any", region: "Kakariko Village",
+    title: "Quiver Upgrade (40)",
+    requiresGear: ["g_bow"],
+    req: "Adult.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Carry 40 arrows.",
+    steps: [
+      "Win the shooting gallery in Kakariko Village as adult."
+    ]
+  },
+  { id: "e37", type: "gear", age: "adult", tod: "any", region: "Gerudo Fortress",
+    title: "Quiver Upgrade (50)",
+    requiresGear: ["g_quiver_40", "g_epona", "g_gerudo_card"],
+    req: "Score 1500 on horseback archery.",
+    guide: "https://www.thonky.com/ocarina-of-time/upgrades",
+    desc: "Carry 50 arrows.",
+    steps: [
+      "Play horseback archery at Gerudo Fortress. 1000 points gives a prize; reach 1500 for the biggest quiver."
+    ]
+  },
+  { id: "e38", type: "gear", age: "adult", tod: "day", region: "Lake Hylia",
+    title: "Fire Arrows",
+    requiresGear: ["g_bow", "g_morpha"],
+    req: "At sunrise, after the Water Temple.",
+    guide: "https://www.thonky.com/ocarina-of-time/water-temple",
+    desc: "Shoot the rising sun to receive them.",
+    steps: [
+      "Stand on the small stone platform on the island in Lake Hylia and shoot the sun with an arrow as it rises.",
+      "Swim over and collect the arrow."
+    ]
+  },
+  { id: "e39", type: "gear", age: "adult", tod: "any", region: "Gerudo Fortress",
+    title: "Ice Arrows",
+    requiresGear: ["g_gerudo_card", "g_bow", "g_hookshot", "g_lens", "g_magic", "g_hammer", "g_silver_gauntlets", "g_iron_boots", "g_longshot", "g_scarecrow", "g_hover_boots"],
+    req: "Inside the Gerudo Training Ground. The items needed inside are listed to be strict; which are truly required is not yet checked. Chest floor and orientation: unconfirmed.",
+    guide: "https://www.thonky.com/ocarina-of-time/gerudo-training-ground",
+    desc: "Prize at the end of the Training Ground.",
+    steps: [
+      "Enter the Gerudo Training Ground and collect the keys.",
+      "Open the doors in the middle to reach the chest."
+    ]
+  },
+  { id: "e40", type: "gear", age: "adult", tod: "any", region: "Temple of Time",
+    title: "Light Arrows",
+    requiresGear: ["g_bow", "g_phantom_ganon", "g_volvagia", "g_morpha", "g_bongo", "g_twinrova"],
+    req: "All the temple medallions.",
+    guide: "https://www.thonky.com/ocarina-of-time/final-dungeon-preparations",
+    desc: "Needed for the final fight.",
+    steps: [
+      "Go to the Temple of Time as adult; you receive the Light Arrows."
+    ]
+  },
+  { id: "e41", type: "gear", age: "adult", tod: "any", region: "Ganon's Castle",
+    title: "Golden Gauntlets",
+    requiresGear: ["g_phantom_ganon", "g_volvagia", "g_morpha", "g_bongo", "g_twinrova", "g_silver_gauntlets", "g_lens", "g_hammer", "g_fire_arrows", "g_longshot", "g_light_arrows", "g_magic"],
+    req: "Inside Ganon's Castle. Floor and orientation of the chest: unconfirmed.",
+    guide: "https://www.thonky.com/ocarina-of-time/ganons-castle",
+    desc: "Lets you lift the giant pillar outside the castle.",
+    steps: [
+      "In the barrier room with invisible paths, use the Lens of Truth to reach the rusted switch and hit it with the Megaton Hammer.",
+      "Shoot a Fire Arrow at the torch by the opened door, cross the temporary blocks and step on the switch.",
+      "Longshot to the big chest and open it."
+    ]
+  },
+  { id: "e42", type: "gear", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Giant's Knife (optional)",
+    requiresGear: ["g_master_sword", "g_bombs", "g_wallet_adult"],
+    req: "Costs 200 Rupees, so you need the Adult Wallet. It is fragile and breaks.",
+    guide: "https://www.thonky.com/ocarina-of-time/goron-city",
+    desc: "An optional two-handed blade.",
+    steps: [
+      "Bomb open the passage on an upper floor of Goron City and buy the knife from the Goron inside."
+    ]
+  },
+  { id: "e43", type: "gear", age: "adult", tod: "any", region: "Lon Lon Ranch",
+    title: "Epona",
+    requiresGear: ["g_master_sword", "g_epona_song"],
+    req: "Adult, with Epona's Song learned as child. Have at least 60 Rupees.",
+    guide: "https://www.thonky.com/ocarina-of-time/how-to-get-epona",
+    desc: "Win Epona from Ingo. She can then be called in Hyrule Field, Lake Hylia, Gerudo Valley and Gerudo Fortress.",
+    steps: [
+      "Talk to Ingo at the corral in Lon Lon Ranch, choose to ride, play Epona's Song and mount her.",
+      "Ride up to Ingo and talk to him; accept the 50 Rupee race. Keep some carrots so you do not run dry.",
+      "Win the second race, where Ingo bets the horse. Stay close behind on the inside track.",
+      "Escape the ranch by jumping the wall."
+    ]
+  },
+  { id: "hp1", type: "heart", age: "child", tod: "any", region: "Lost Woods",
+    title: "Lost Woods — Skull Kid on the Stump",
+    requiresGear: ["g_ocarina", "g_saria"],
+    req: "Child, after learning Saria's Song.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Play Saria's Song for the Skull Kid.",
+    steps: [
+      "Enter the Lost Woods and turn left.",
+      "Stand on the short stump near the Skull Kid and play Saria's Song. He gives you the Piece of Heart."
+    ]
+  },
+  { id: "hp2", type: "heart", age: "child", tod: "any", region: "Lost Woods",
+    title: "Lost Woods — Skull Kid Memory Game",
+    requiresGear: ["g_ocarina"],
+    req: "Child. Play the three rounds without a mistake; write the notes down.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Copy the tunes of the two Skull Kids three times.",
+    steps: [
+      "Enter the Lost Woods, turn right and go down the ladder to the log with the marked circle.",
+      "Stand on it, take out your Ocarina and agree to play.",
+      "Win three rounds. The third prize is the Piece of Heart."
+    ]
+  },
+  { id: "hp3", type: "heart", age: "child", tod: "any", region: "Lon Lon Ranch",
+    title: "Lon Lon Ranch — Crawlspace in the Shed",
+    requiresGear: ["g_gohma"],
+    req: "Child.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Behind the crates in the small building at the back of the ranch (the GameFAQs walkthrough puts it in the south-west corner).",
+    steps: [
+      "Go into the small silo building at the back of Lon Lon Ranch.",
+      "Pull the crate away from the corner wall.",
+      "Crawl through the hole to the Piece of Heart."
+    ]
+  },
+  { id: "hp4", type: "heart", age: "child", tod: "night", region: "Hyrule Castle Town",
+    title: "Market — Return the White Dog",
+    requiresGear: ["g_gohma"],
+    req: "Child, night.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "A woman in the back alley is looking for her white dog.",
+    steps: [
+      "At night, find the white dog by the empty stall in the market corner near the town entrance and walk up so it follows you.",
+      "Lead it into the back alley and show it to the woman in one of the houses."
+    ]
+  },
+  { id: "hp5", type: "heart", age: "either", tod: "any", region: "Kakariko Village",
+    title: "Windmill — Ledge Piece of Heart",
+    requiresGear: ["g_gohma", ["g_boomerang", "g_hookshot"]],
+    req: "Guides differ: TNocturne uses the Boomerang or Hookshot from below; Thonky reaches the ledge as adult through Dampé's race course. The GameFAQs walkthrough comes out of Dampé's race and plays the Song of Time on the blue block to get there.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "On a ledge inside the Kakariko windmill.",
+    steps: [
+      "Go into the windmill.",
+      "Child: throw the Boomerang so it carries the Piece of Heart back. Adult: use the Hookshot, or come out of Dampé's race course onto the ledge."
+    ]
+  },
+  { id: "hp6", type: "heart", age: "child", tod: "night", region: "Kakariko Graveyard",
+    title: "Graveyard — Dampé's Digging Tour",
+    requiresGear: ["g_gohma"],
+    req: "Child, evening or night while the tour is open (not at midnight). Bring about 100 Rupees; the spot is random.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Pay Dampé to dig until he turns up the Piece of Heart.",
+    steps: [
+      "Talk to Dampé in the graveyard and pay him to dig.",
+      "Stand him at the edge of a soft dirt patch before asking.",
+      "Do not use the same spot twice in a row. Keep going until the Piece of Heart appears."
+    ]
+  },
+  { id: "hp7", type: "heart", age: "either", tod: "any", region: "Kakariko Graveyard",
+    title: "Graveyard — ReDead Tomb Chest",
+    requiresGear: ["g_gohma", "g_sun"],
+    req: "Needs Sun's Song. If the grave will not move, change the time of day.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "A chest inside one of the pull-back graves.",
+    steps: [
+      "Stand on the graveyard's Triforce mark facing the village; in the left group of graves, pull the one second from the right.",
+      "Freeze the ReDead with Sun's Song and kill it.",
+      "Stand on the platform and play Sun's Song again; open the chest that appears."
+    ]
+  },
+  { id: "hp8", type: "heart", age: "either", tod: "any", region: "Kakariko Village",
+    title: "Kakariko — Cow Cage by the Cucco Pen",
+    requiresGear: ["g_gohma", ["g_bombs", "g_hookshot"]],
+    req: "Child: ride the owl from Death Mountain (after you have the Bomb Bag). Adult: Hookshot onto the roof.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Behind a crack in the wall, next to a caged cow.",
+    steps: [
+      "Child: talk to the owl at the top of Death Mountain Trail and let him fly you to the village roof; turn right and drop to the roof below. Adult: Hookshot onto the roof of the house Anju stands by.",
+      "Go into the opening in the wall and take the Piece of Heart next to the cow."
+    ]
+  },
+  { id: "hp9", type: "heart", age: "child", tod: "any", region: "Hyrule Castle Town",
+    title: "Bombchu Bowling Prize",
+    requiresGear: ["g_gohma", "g_bombs"],
+    req: "Child. Costs Rupees; prizes change.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "One of the Bombchu Bowling Alley prizes.",
+    steps: [
+      "Play Bombchu Bowling in the market and keep winning until the Piece of Heart is the prize."
+    ]
+  },
+  { id: "hp10", type: "heart", age: "child", tod: "any", region: "Death Mountain",
+    title: "Goron City — Spinning Jar",
+    requiresGear: ["g_lullaby", "g_bracelet"],
+    req: "Child. Needs a Deku Stick to carry fire.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Light the torches to make the great Goron jar spin, then bomb it.",
+    steps: [
+      "Light a Deku Stick at the torch in Darunia's room and light all the torches on the bottom floor of Goron City.",
+      "From an upper floor, throw a Bomb Flower into the spinning jar.",
+      "When it stops showing the happy face, the Piece of Heart and 25 Rupees come out."
+    ]
+  },
+  { id: "hp11", type: "heart", age: "either", tod: "any", region: "Gerudo Valley",
+    title: "Gerudo Valley — Behind the Waterfall",
+    requiresGear: ["g_gohma"],
+    req: "Child or adult can reach it.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "In a niche behind the waterfall.",
+    steps: [
+      "Take the Cucco before the bridge and glide toward the waterfall (or drop to the ledge by the river).",
+      "Jump behind the waterfall and climb the ladder to the niche."
+    ]
+  },
+  { id: "hp12", type: "heart", age: "either", tod: "any", region: "Hyrule Field",
+    title: "Hyrule Field — Business Scrub Grotto",
+    requiresGear: ["g_gohma", "g_bombs"],
+    req: "Costs 10 Rupees.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "A hidden hole near the Lake Hylia entrance.",
+    steps: [
+      "In the middle of the fenced area at the Lake Hylia entrance, set off a bomb to open a hole.",
+      "Drop in, defeat the Business Scrub and buy the Piece of Heart for 10 Rupees."
+    ]
+  },
+  { id: "hp13", type: "heart", age: "child", tod: "any", region: "Lake Hylia",
+    title: "Fishing Pond — Big Fish (child)",
+    requiresGear: ["g_gohma"],
+    req: "Child. Costs Rupees. The sinking lure disqualifies the catch.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Land a fish of 10 pounds or more.",
+    steps: [
+      "Go into the fishing pond and pay.",
+      "The big fish usually stays by the underwater log in the middle. Hook it and reel in.",
+      "Have it weighed to receive the Piece of Heart."
+    ]
+  },
+  { id: "hp14", type: "heart", age: "either", tod: "any", region: "Gerudo Valley",
+    title: "Gerudo Valley — Crate on the Cliff Ledge",
+    requiresGear: ["g_gohma"],
+    req: "Child glides with a Cucco. Adult drops to the ledge opposite and uses the Longshot.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "In a crate on a ledge across the river.",
+    steps: [
+      "Child: pick up the Cucco and jump off the left side of the cliff, steering forward and left to the small ledge on the far side. Adult: drop to the ledge opposite and Longshot across.",
+      "Break the crate and take the Piece of Heart."
+    ]
+  },
+  { id: "hp15", type: "heart", age: "either", tod: "any", region: "Zora's River",
+    title: "Zora's River — Pillar Piece of Heart",
+    requiresGear: ["g_gohma", "g_bombs"],
+    req: "Child or adult can reach it; carry a Cucco.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "On top of a pillar along the river.",
+    steps: [
+      "Carry the Cucco from the river entrance up to just before the blue Tektites.",
+      "Go up the angled ramp and jump toward the ledge facing the pillar, throwing the Cucco as you grab the edge.",
+      "Climb up and get the Piece of Heart on the pillar."
+    ]
+  },
+  { id: "hp16", type: "heart", age: "either", tod: "any", region: "Zora's River",
+    title: "Zora's River — Platform by the Waterfall",
+    requiresGear: ["g_gohma", "g_bombs"],
+    req: "Reached with a Cucco, or with the Hover Boots.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "On a platform near the waterfall entrance to Zora's Domain.",
+    steps: [
+      "Bring a Cucco to the waterfall at the top of Zora's River (or wear the Hover Boots).",
+      "Climb the land bridge nearest the platform and glide down to it."
+    ]
+  },
+  { id: "hp17", type: "heart", age: "child", tod: "any", region: "Zora's Domain",
+    title: "Zora's Domain — Light All the Torches",
+    requiresGear: ["g_lullaby", "g_bombs"],
+    req: "Child. Needs a Deku Stick. The torches go out on a timer.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "A chest appears when every torch burns.",
+    steps: [
+      "Light a Deku Stick in King Zora's chamber, run down the stairs and light the torch.",
+      "Light the torch in front of the Zora shop and the one in the shallow water.",
+      "Stay by the wall, go behind the waterfall and light the torches there. Open the chest."
+    ]
+  },
+  { id: "hp18", type: "heart", age: "child", tod: "any", region: "Zora's River",
+    title: "Zora's River — Frogs' Bug-Catching Game",
+    requiresGear: ["g_ocarina", "g_bombs", "g_lullaby", "g_epona_song", "g_saria", "g_sun", "g_time", "g_storms", "g_phantom_ganon"],
+    req: "Play every non-warp song for the frogs first (TNocturne says five songs are enough, not counting Storms; the stricter list is required here). Going back to child Link needs the Forest Temple beaten first.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Win the frog choir's game.",
+    steps: [
+      "Stand on the stump by the frogs near the fallen log and play each of your non-warp songs.",
+      "Then win the bug game by making the frogs jump with the matching buttons."
+    ]
+  },
+  { id: "hp19", type: "heart", age: "adult", tod: "day", region: "Kakariko Village",
+    title: "Kakariko — Man on the Roof",
+    requiresGear: ["g_master_sword", "g_hookshot", "g_longshot"],
+    req: "Adult. Thonky says daytime and the Longshot, and the GameFAQs walkthrough also uses the Longshot; the Heart Piece FAQ says the Hookshot is enough.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "The man sitting on a roof near the windmill.",
+    steps: [
+      "Hookshot onto the roof of the building near the windmill.",
+      "Talk to the man to receive the Piece of Heart."
+    ]
+  },
+  { id: "hp20", type: "heart", age: "adult", tod: "any", region: "Kakariko Graveyard",
+    title: "Graveyard — Magic Bean Ledge",
+    requiresGear: ["g_master_sword", "g_beans"],
+    req: "Plant a bean in the graveyard soft soil as child first.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "In a crate on a high ledge.",
+    steps: [
+      "Child: plant a Magic Bean in the graveyard soft soil.",
+      "Adult: ride the plant to the ledge, roll into the crate and take the Piece of Heart."
+    ]
+  },
+  { id: "hp21", type: "heart", age: "adult", tod: "any", region: "Lake Hylia",
+    title: "Lakeside Laboratory — Roof",
+    requiresGear: ["g_master_sword", ["g_beans", "g_scarecrow"], ["g_beans", "g_hookshot"]],
+    req: "Ride a bean plant planted as child, or use Scarecrow's Song with the Hookshot.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "On top of the Lakeside Laboratory.",
+    steps: [
+      "Ride the bean plant by the lab (or summon Pierre and Hookshot to him) to reach the roof.",
+      "Climb the ladder to the Piece of Heart."
+    ]
+  },
+  { id: "hp22", type: "heart", age: "either", tod: "any", region: "Death Mountain",
+    title: "Death Mountain Trail — Above Dodongo's Cavern",
+    requiresGear: ["g_lullaby", ["g_bracelet", "g_beans"]],
+    req: "Child: backflip down from above. Adult: ride a bean planted outside the cavern.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "On the ledge above the cavern entrance.",
+    steps: [
+      "Child: stand with your back to the short fence turned slightly right, hold Z and backflip onto the ledge above the entrance.",
+      "Adult: ride the Magic Bean plant outside the cavern.",
+      "Take the Piece of Heart."
+    ]
+  },
+  { id: "hp23", type: "heart", age: "child", tod: "any", region: "Zora's River",
+    title: "Zora's River — Song of Storms for the Frogs",
+    requiresGear: ["g_bombs", "g_storms", "g_ocarina", "g_phantom_ganon"],
+    req: "Child, after learning the Song of Storms as adult. Going back to child Link needs the Forest Temple beaten first.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Make it rain for the frogs.",
+    steps: [
+      "Stand on the stump by the frogs near the fallen log.",
+      "Play the Song of Storms and take the Piece of Heart."
+    ]
+  },
+  { id: "hp24", type: "heart", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Death Mountain Crater — Wall Alcove",
+    requiresGear: ["g_master_sword", "g_goron_tunic"],
+    req: "Guides describe this one differently: Thonky climbs down the wall; TNocturne uses a bean platform and the Hookshot. The GameFAQs walkthrough uses a bean platform for this area instead.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "In an alcove below the crater entrance.",
+    steps: [
+      "Enter the crater from the top of Death Mountain Trail.",
+      "Go straight ahead and climb down the wall to the alcove with the Piece of Heart."
+    ]
+  },
+  { id: "hp25", type: "heart", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Death Mountain Crater — Smoking Pillar",
+    requiresGear: ["g_master_sword", "g_goron_tunic", "g_beans"],
+    req: "Plant a bean in the crater as child first.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "On top of the first smoking pillar.",
+    steps: [
+      "Child: plant a Magic Bean in the crater's soft soil.",
+      "Adult: ride the plant and jump onto the first smoking pillar."
+    ]
+  },
+  { id: "hp26", type: "heart", age: "adult", tod: "any", region: "Zora's Fountain",
+    title: "Zora's Fountain — Iceberg",
+    requiresGear: ["g_master_sword"],
+    req: "Adult.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "On a floating block of ice.",
+    steps: [
+      "Jump across the ice floes to the one carrying the Piece of Heart."
+    ]
+  },
+  { id: "hp27", type: "heart", age: "adult", tod: "any", region: "Zora's Fountain",
+    title: "Ice Cavern — Frozen in Red Ice",
+    requiresGear: ["g_master_sword", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"]],
+    req: "Adult. Needs Blue Fire in a bottle. Floor and orientation: unconfirmed.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Inside red ice in the room with the spinning blade.",
+    steps: [
+      "Catch Blue Fire in a bottle inside the Ice Cavern.",
+      "Melt the red ice wall opposite the one you used for the Iron Boots route.",
+      "Melt the block holding the Piece of Heart with more Blue Fire."
+    ]
+  },
+  { id: "hp28", type: "heart", age: "adult", tod: "any", region: "Zora's Fountain",
+    title: "Zora's Fountain — Bottom of the Water",
+    requiresGear: ["g_master_sword", "g_iron_boots", "g_zora_tunic"],
+    req: "Adult.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "At the very bottom of the fountain.",
+    steps: [
+      "Put on the Zora Tunic and Iron Boots.",
+      "Sink to the bottom in the middle of the fountain and take the Piece of Heart."
+    ]
+  },
+  { id: "hp29", type: "heart", age: "either", tod: "any", region: "Hyrule Field",
+    title: "Hyrule Field — Underwater Grotto",
+    requiresGear: ["g_gohma", "g_bombs", ["g_iron_boots", "g_golden_scale"]],
+    req: "The Stone of Agony reacts near the right tree.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "At the bottom of the water in a hidden grotto west of Hyrule Castle Town.",
+    steps: [
+      "West of the market, by the creek, bomb the ground by the tree standing apart from the others.",
+      "Drop in and dive with the Golden Scale or sink with the Iron Boots."
+    ]
+  },
+  { id: "hp30", type: "heart", age: "either", tod: "any", region: "Lake Hylia",
+    title: "Lakeside Laboratory — Deep Dive",
+    requiresGear: ["g_golden_scale"],
+    req: "The Golden Scale is required; the Iron Boots do not work for this.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "A reward for diving to the bottom of the lab's pool.",
+    steps: [
+      "In the Lakeside Laboratory, dive to the very bottom of the pool until you hear the discovery sound.",
+      "Surface and talk to the scientist."
+    ]
+  },
+  { id: "hp31", type: "heart", age: "adult", tod: "any", region: "Kakariko Graveyard",
+    title: "Dampé's Ghost Race Rematch",
+    requiresGear: ["g_master_sword", "g_hookshot", "g_longshot"],
+    req: "Adult. Finish in under one minute, using the Longshot over the long gap at the end.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Race Dampé again.",
+    steps: [
+      "Go back into Dampé's grave and race him.",
+      "Hug the inside corners and roll often; the Goron Tunic helps against his fireballs.",
+      "Longshot the torch near the end to finish in under a minute."
+    ]
+  },
+  { id: "hp32", type: "heart", age: "either", tod: "any", region: "Kakariko Village",
+    title: "House of Skulltula — 50 Tokens",
+    requiresGear: ["g_gohma", "g_tokens_50"],
+    req: "50 Gold Skulltula tokens.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "A reward at the House of Skulltula.",
+    steps: [
+      "With 50 tokens, talk to the freed person in the House of Skulltula."
+    ]
+  },
+  { id: "hp33", type: "heart", age: "child", tod: "night", region: "Hyrule Castle Town",
+    title: "Treasure Chest Game",
+    requiresGear: ["g_gohma", "g_lens", "g_magic"],
+    req: "Child, night. Without the Lens of Truth it is pure luck.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Win the whole chest game.",
+    steps: [
+      "Play the Treasure Chest Game in the market at night.",
+      "Use the Lens of Truth to see which chest holds the key each room.",
+      "The final chest holds the Piece of Heart."
+    ]
+  },
+  { id: "hp34", type: "heart", age: "adult", tod: "any", region: "Gerudo Fortress",
+    title: "Gerudo Fortress — Rooftop Chest",
+    requiresGear: ["g_master_sword", ["g_epona", "g_longshot"], ["g_longshot", "g_scarecrow"], ["g_longshot", "g_hookshot"]],
+    req: "Reach it with the Longshot, or with Scarecrow's Song and the Hookshot.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "A chest on the fortress roof.",
+    steps: [
+      "Climb to the roof area above the cells in Gerudo Fortress.",
+      "Longshot to the chest, or summon Pierre and Hookshot to him, then open it."
+    ]
+  },
+  { id: "hp35", type: "heart", age: "adult", tod: "day", region: "Gerudo Fortress",
+    title: "Horseback Archery — 1000 Points",
+    requiresGear: ["g_master_sword", "g_gerudo_card", "g_epona", "g_bow"],
+    req: "Adult, daytime, on Epona.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "Score 1000 or more at horseback archery.",
+    steps: [
+      "Ride Epona to the archery range at Gerudo Fortress and talk to the guard.",
+      "Score at least 1000 points."
+    ]
+  },
+  { id: "hp36", type: "heart", age: "adult", tod: "any", region: "Desert Colossus",
+    title: "Desert Colossus — Rock Arch",
+    requiresGear: ["g_master_sword", "g_requiem", "g_beans", "g_phantom_ganon"],
+    req: "Plant a bean as child by the temple entrance first. Going back to child Link needs the Forest Temple beaten first.",
+    guide: "https://www.thonky.com/ocarina-of-time/pieces-of-heart",
+    desc: "On top of the rock arch in front of the Spirit Temple.",
+    steps: [
+      "Child: play the Requiem of Spirit to reach the Colossus and plant a Magic Bean in front of it.",
+      "Adult: ride the plant to the top of the arch."
+    ]
+  },
+  { id: "e44", type: "gear", age: "either", tod: "any", region: "Kakariko Village",
+    title: "Bombchus — 40 Token Reward",
+    requiresGear: ["g_gohma", "g_tokens_40"],
+    req: "40 Gold Skulltula tokens.",
+    guide: "https://www.thonky.com/ocarina-of-time/gold-skulltula-guide",
+    desc: "The House of Skulltula's reward for 40 tokens.",
+    steps: [
+      "Return to the House of Skulltula in Kakariko Village with 40 tokens and talk to the freed person."
+    ]
+  },
+  { id: "e45", type: "gear", age: "either", tod: "any", region: "Kakariko Village",
+    title: "Huge Rupee — All 100 Tokens",
+    requiresGear: ["g_gohma", "g_tokens_100"],
+    req: "100 Gold Skulltula tokens.",
+    guide: "https://www.thonky.com/ocarina-of-time/gold-skulltula-guide",
+    desc: "The reward for every Gold Skulltula.",
+    steps: [
+      "With all 100 tokens, talk to the last freed person in the House of Skulltula. You can come back for it again and again."
+    ]
+  },
+  { id: "gs1", type: "skulltula", age: "either", tod: "any", region: "Kokiri Forest",
+    title: "Kokiri Forest — 3 Gold Skulltulas",
+    requiresGear: ["g_gohma", "g_slingshot", BOTTLE, "g_master_sword", "g_hookshot"],
+    req: "Two need to be child, one adult. Two only appear at night: leave the forest after beating Gohma and come back after dark. The soft soil needs Bugs in a bottle.",
+    guide: "https://www.thonky.com/ocarina-of-time/gold-skulltula-guide",
+    desc: "The three Gold Skulltulas inside Kokiri Forest itself.",
+    steps: [
+      "Skulltula 1 (child, night): on the back of the Know-It-All Brothers' house. Shoot it with the Slingshot, then jump-slash up to reach the token.",
+      "Skulltula 2 (child, day or night): drop Bugs from a bottle into the soft soil next to the Kokiri Shop.",
+      "Skulltula 3 (adult, night): on the back of the House of Twins. Hookshot it."
+    ]
+  },
+  { id: "gs2", type: "skulltula", age: "either", tod: "any", region: "Lost Woods",
+    title: "Lost Woods and Sacred Forest Meadow — 4 Gold Skulltulas",
+    requiresGear: ["g_gohma", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"], "g_master_sword", "g_beans", "g_hookshot"],
+    req: "Soft soil needs Bugs in a bottle.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 4 to 7.",
+    steps: [
+      "Skulltula 4 (child): Lost Woods: take two left turns and drop Bugs into the soft soil in front of you.",
+      "Skulltula 5 (child): Lost Woods: go right, left, right, left, left to the large grassy area and drop Bugs into the soft soil.",
+      "Skulltula 6 (adult, night): Lost Woods: ride the bean plant grown as child in the soil of the previous Skulltula up to the ledge.",
+      "Skulltula 7 (adult, night): Sacred Forest Meadow: climb the single ladder in the hedge maze, face left and Hookshot it."
+    ]
+  },
+  { id: "gs3", type: "skulltula", age: "child", tod: "any", region: "Kokiri Forest",
+    title: "Inside the Deku Tree — 4 Gold Skulltulas",
+    requiresGear: ["g_kokiri_sword", "g_deku_shield", "g_slingshot", "g_boomerang", "g_bombs"],
+    req: "The last one needs Bombs, and the Boomerang, so come back later. Floor numbers are given as GameFAQs (CyricZ) / Thonky where they differ.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 8 to 11.",
+    steps: [
+      "Skulltula 8 (2F / 3F, Compass room): raise the platforms and hop to the alcove on your left.",
+      "Skulltula 9 (B1, first wet room): on the grate as you drop in. Shoot it and jump to grab the token.",
+      "Skulltula 10 (B1, first wet room): on the vines behind you as you drop in. Shoot it with the Slingshot and climb up.",
+      "Skulltula 11 (B1, weak wall room): bomb the wall, kill the Skulltula inside and fetch the token with the Boomerang."
+    ]
+  },
+  { id: "gs4", type: "skulltula", age: "either", tod: "any", region: "Hyrule Field",
+    title: "Hyrule Field — 2 Gold Skulltulas",
+    requiresGear: ["g_gohma", "g_bombs", "g_boomerang", ["g_dins_fire", "g_fire_arrows"], "g_slingshot", "g_magic"],
+    req: "Any time of day.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 12 to 13.",
+    steps: [
+      "Skulltula 12 (child or adult): bomb the base of the lone tree between Hyrule Castle and Kakariko Village and drop into the hole.",
+      "Skulltula 13 (child or adult): outside the Gerudo Valley entrance (west), bomb the centre of the circle of rocks, drop in, burn the webs with fire and look in the nook with the cow."
+    ]
+  },
+  { id: "gs5", type: "skulltula", age: "child", tod: "any", region: "Lon Lon Ranch",
+    title: "Lon Lon Ranch — 4 Gold Skulltulas",
+    requiresGear: ["g_gohma", "g_boomerang"],
+    req: "Child. Three appear only at night.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 14 to 17.",
+    steps: [
+      "Skulltula 14 (child): roll into the lone tree beside the ranch house.",
+      "Skulltula 15 (child, night): on the back of the feeding shelter behind the horse corral.",
+      "Skulltula 16 (child, night): on one of the ranch house windows. Fetch the token with the Boomerang.",
+      "Skulltula 17 (child, night): high on the rock wall to the right of the silo at the back of the ranch."
+    ]
+  },
+  { id: "gs6", type: "skulltula", age: "either", tod: "any", region: "Hyrule Castle",
+    title: "Market and Castle Grounds — 4 Gold Skulltulas",
+    requiresGear: ["g_gohma", "g_storms", "g_bombs", "g_boomerang", "g_master_sword", "g_hookshot", "g_phantom_ganon"],
+    req: "Includes one that needs the Song of Storms as child. Going back to child Link needs the Forest Temple beaten first.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 18 to 21.",
+    steps: [
+      "Skulltula 18 (child): in the guardhouse by the drawbridge, roll into the crate next to the soldier.",
+      "Skulltula 19 (child): roll into the lone tree outside the outer castle gate.",
+      "Skulltula 20 (child): play the Song of Storms by the lone tree near the castle moat, drop in, bomb the walls and use the Boomerang.",
+      "Skulltula 21 (adult): on the far side of the ruined outer gate. Hookshot it."
+    ]
+  },
+  { id: "gs7", type: "skulltula", age: "either", tod: "night", region: "Kakariko Village",
+    title: "Kakariko Village — 6 Gold Skulltulas",
+    requiresGear: ["g_gohma", "g_slingshot", "g_master_sword", "g_hookshot"],
+    req: "All appear only at night.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 22 to 27.",
+    steps: [
+      "Skulltula 22 (child, night): roll into the tree near the village entrance.",
+      "Skulltula 23 (child, night): on a window at the side of the House of Skulltula.",
+      "Skulltula 24 (child, night): on the building under construction.",
+      "Skulltula 25 (child, night): facing the Death Mountain gate, on the side of the house to your left.",
+      "Skulltula 26 (child, night): on the ladder of the lookout tower. Shoot it, then climb to the token.",
+      "Skulltula 27 (adult, night): on the roof of Impa's house: from its door, Hookshot to the House of Skulltula roof, then to Impa's roof."
+    ]
+  },
+  { id: "gs8", type: "skulltula", age: "child", tod: "any", region: "Kakariko Graveyard",
+    title: "Kakariko Graveyard — 2 Gold Skulltulas",
+    requiresGear: ["g_gohma", "g_boomerang", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"]],
+    req: "Child.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 28 to 29.",
+    steps: [
+      "Skulltula 28 (child, night): on the stone wall to the right as you enter. Fetch the token with the Boomerang.",
+      "Skulltula 29 (child): drop Bugs into the soft soil on the left side of the graveyard."
+    ]
+  },
+  { id: "gs9", type: "skulltula", age: "either", tod: "any", region: "Death Mountain",
+    title: "Death Mountain Trail — 4 Gold Skulltulas",
+    requiresGear: ["g_lullaby", "g_bracelet", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"], "g_bombs", "g_master_sword", "g_hammer"],
+    req: "Two need the Megaton Hammer.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 30 to 33.",
+    steps: [
+      "Skulltula 30 (child): drop Bugs into the soft soil by the Dodongo's Cavern entrance.",
+      "Skulltula 31 (child or adult): near the bottom of the trail, bomb the odd wall, then climb the wall behind that does not look climbable.",
+      "Skulltula 32 (adult, night): smash the red rock where the Bomb Flower used to be.",
+      "Skulltula 33 (adult, night): on the path to the summit where rocks fall, smash the red rock against the wall."
+    ]
+  },
+  { id: "gs10", type: "skulltula", age: "either", tod: "any", region: "Death Mountain",
+    title: "Goron City and Death Mountain Crater — 4 Gold Skulltulas",
+    requiresGear: ["g_lullaby", "g_bombs", "g_master_sword", "g_hookshot", "g_bolero", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"], "g_phantom_ganon"],
+    req: "Take a Hylian Shield into the crater as child. Going back to child Link needs the Forest Temple beaten first.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 34 to 37.",
+    steps: [
+      "Skulltula 34 (child): Goron City top floor: in the passage full of rocks, bomb to the far end and roll into the crate.",
+      "Skulltula 35 (adult): Goron City: on the back of the hanging platform; stand on the ropes and Hookshot it.",
+      "Skulltula 36 (child): Death Mountain Crater: enter from the summit and roll into the crate just inside.",
+      "Skulltula 37 (child): Death Mountain Crater: play the Bolero of Fire, then drop Bugs into the soft soil nearby."
+    ]
+  },
+  { id: "gs11", type: "skulltula", age: "either", tod: "any", region: "Death Mountain",
+    title: "Dodongo's Cavern — 5 Gold Skulltulas",
+    requiresGear: ["g_lullaby", "g_bracelet", "g_bombs", "g_master_sword", "g_hookshot", "g_scarecrow", "g_slingshot"],
+    req: "The last one needs adult Link and Scarecrow's Song. Floor numbers are given as GameFAQs (CyricZ) / Thonky where they differ.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 38 to 42.",
+    steps: [
+      "Skulltula 38 (1F, south-east): in the jagged corridor with Baby Dodongos, blow the weak wall (Bomb, or let a dying Dodongo do it).",
+      "Skulltula 39 (2F, north-west): in the room where Bomb Flowers lower a staircase, on the vine wall near the exit.",
+      "Skulltula 40 (1F, right of the skull): past the wall structures, behind the bombable wall at the far end.",
+      "Skulltula 41 (2F): same staircase room, after the stairs are back up: climb the left side (or use the Longshot as adult).",
+      "Skulltula 42 (adult, 1F, south-east): in the Baby Dodongo room, play Scarecrow's Song where Navi turns green and Hookshot to Pierre."
+    ]
+  },
+  { id: "gs12", type: "skulltula", age: "either", tod: "any", region: "Zora's Domain",
+    title: "Zora's River, Domain and Fountain — 8 Gold Skulltulas",
+    requiresGear: ["g_gohma", "g_bombs", "g_boomerang", "g_master_sword", "g_hookshot", "g_longshot", "g_silver_gauntlets", "g_lens", "g_magic", "g_bottle_1"],
+    req: "The soft soil here has no Skulltula. Child can only enter Zora's Fountain after showing Ruto's Letter to King Zora.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 43 to 50.",
+    steps: [
+      "Skulltula 43 (child): River: roll into the tree at the entrance.",
+      "Skulltula 44 (child, night): River: below the waterfall, on the ladder. Shoot it and climb up.",
+      "Skulltula 45 (adult, night): River: about a third of the way up, high on the right wall. Hookshot from the big platform.",
+      "Skulltula 46 (adult, night): River: two thirds up, by the wooden bridge, high on the left. Longshot, or Hookshot from the guardrail.",
+      "Skulltula 47 (adult, night): Domain: from where the diving game Zora stood, look left and Longshot it.",
+      "Skulltula 48 (child): Fountain: roll into the tree on the dry land at the back.",
+      "Skulltula 49 (child, night): Fountain: climb to the top of the log sticking out of the water (south-east part, per Thonky) and use the Boomerang.",
+      "Skulltula 50 (adult, night): Fountain: lift the grey rock at the back with the Silver Gauntlets, bomb the small hole and follow the passage (big invisible Skulltulas: use the Lens)."
+    ]
+  },
+  { id: "gs13", type: "skulltula", age: "either", tod: "any", region: "Lake Hylia",
+    title: "Lake Hylia — 5 Gold Skulltulas",
+    requiresGear: ["g_gohma", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"], "g_boomerang", "g_master_sword", "g_longshot", "g_iron_boots"],
+    req: "Includes one inside the Lakeside Laboratory.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 51 to 55.",
+    steps: [
+      "Skulltula 51 (child, night): on a post of the lone platform left of the platform with the dead tree.",
+      "Skulltula 52 (child): drop Bugs into the soft soil next to the Lakeside Laboratory.",
+      "Skulltula 53 (child, night): on the back of the Lakeside Laboratory.",
+      "Skulltula 54 (adult, night): Longshot into the branches of the dead tree on the island.",
+      "Skulltula 55 (adult): inside the laboratory, sink to the bottom of the pool and roll into the crate."
+    ]
+  },
+  { id: "gs14", type: "skulltula", age: "child", tod: "any", region: "Zora's Domain",
+    title: "Jabu-Jabu's Belly — 4 Gold Skulltulas",
+    requiresGear: ["g_lullaby", "g_bombs", "g_bottle_1", "g_boomerang", "g_slingshot"],
+    req: "Child.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 56 to 59.",
+    steps: [
+      "Skulltula 56 (B1): on the vine wall in the room with the water trench and the switch that raises the water.",
+      "Skulltula 57 (B1): after destroying the green tentacle, drop down the hole it covered, from the room with several holes.",
+      "Skulltula 58 (B1): close to the previous one, also reached through that hole.",
+      "Skulltula 59 (1F): in the last room before the boss, on the vine wall below the Boomerang switch."
+    ]
+  },
+  { id: "gs15", type: "skulltula", age: "either", tod: "any", region: "Gerudo Valley",
+    title: "Gerudo Valley — 4 Gold Skulltulas",
+    requiresGear: ["g_gohma", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"], "g_boomerang", "g_master_sword", "g_hookshot", ["g_epona", "g_longshot"]],
+    req: "As adult, cross the broken bridge with Epona or the Longshot.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 60 to 63.",
+    steps: [
+      "Skulltula 60 (child): glide with the Cucco down and to the right to the land at the bottom; drop Bugs into the soft soil.",
+      "Skulltula 61 (child, night): on the right as you walk up to the big bridge. Use the Boomerang.",
+      "Skulltula 62 (adult, night): on the wall behind the tents.",
+      "Skulltula 63 (adult, night): behind the stone pillar to the left."
+    ]
+  },
+  { id: "gs16", type: "skulltula", age: "adult", tod: "any", region: "Sacred Forest Meadow",
+    title: "Forest Temple — 5 Gold Skulltulas",
+    requiresGear: ["g_master_sword", "g_saria", "g_hookshot", "g_bow"],
+    req: "Adult.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 64 to 68.",
+    steps: [
+      "Skulltula 64 (1F): in the entrance, up and to the right.",
+      "Skulltula 65 (1F): in the four-torch room, high on the wall by the door opposite the one you came in.",
+      "Skulltula 66 (1F, north-east): East courtyard with the Deku Babas: Hookshot the chest on the island to reach the wall Skulltula.",
+      "Skulltula 67 (2F / 1F, north-west): West courtyard: from the second floor, cross the thin columns (Thonky: end of the stone walkway, 1F).",
+      "Skulltula 68 (B1 / B2): in the rotating room, push the walls and check every alcove."
+    ]
+  },
+  { id: "gs17", type: "skulltula", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Fire Temple — 5 Gold Skulltulas",
+    requiresGear: ["g_master_sword", "g_phantom_ganon", "g_bombs", "g_hookshot", "g_goron_tunic", "g_bow", "g_hammer", "g_time", "g_longshot", "g_scarecrow"],
+    req: "Floor numbers are given as GameFAQs (CyricZ) / Thonky where they differ.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 69 to 73.",
+    steps: [
+      "Skulltula 69 (1F): up the stairs, right door; move the block with the Song of Time and look on a wall in the next room.",
+      "Skulltula 70 (3F, east side, far north): in the rolling boulder room, bomb the wall.",
+      "Skulltula 71 (5F): in the Megaton Hammer room, near the entrance.",
+      "Skulltula 72 (1F): knock the pillar in the entrance room, go on to the room with spinning floor tiles.",
+      "Skulltula 73 (5F / 4F): in the boulder room, play Scarecrow's Song, Longshot to Pierre and then to the target, and ride up."
+    ]
+  },
+  { id: "gs18", type: "skulltula", age: "adult", tod: "any", region: "Zora's Fountain",
+    title: "Ice Cavern — 3 Gold Skulltulas",
+    requiresGear: ["g_master_sword", "g_hookshot", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"]],
+    req: "Adult. Take an empty bottle: Blue Fire is needed to get through the Ice Cavern.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 74 to 76.",
+    steps: [
+      "Skulltula 74 (1F): room with the Compass and Piece of Heart: in a niche on the wall.",
+      "Skulltula 75 (1F): room with the spinning blade and silver Rupees: behind the icicles.",
+      "Skulltula 76 (1F): ice block puzzle room: on a nearby wall."
+    ]
+  },
+  { id: "gs19", type: "skulltula", age: "adult", tod: "any", region: "Lake Hylia",
+    title: "Water Temple — 5 Gold Skulltulas",
+    requiresGear: ["g_master_sword", "g_iron_boots", "g_hookshot", "g_longshot", "g_zora_tunic", "g_bombs", "g_lullaby", "g_bow", ["g_dins_fire", "g_fire_arrows"], "g_magic"],
+    req: "Adult. Floor numbers are given as GameFAQs (CyricZ) / Thonky where they differ. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 77 to 81.",
+    steps: [
+      "Skulltula 77 (1F, south): drain the water, follow the south corridor, hit the crystal switch with a spin attack and take out the Skulltula behind the gate.",
+      "Skulltula 78 (1F): in the underground river, wearing the Iron Boots, watch the left wall.",
+      "Skulltula 79 (2F / 3F): inside the central pillar, with the Longshot.",
+      "Skulltula 80 (3F, west): room with platforms falling down the waterfall: on the north wall (Thonky), far right (CyricZ).",
+      "Skulltula 81 (1F): on the way to the Boss Key, on the wall behind where the boulders come from."
+    ]
+  },
+  { id: "gs20", type: "skulltula", age: "child", tod: "any", region: "Kakariko Village",
+    title: "Bottom of the Well — 3 Gold Skulltulas",
+    requiresGear: ["g_storms", "g_boomerang", "g_lens", "g_magic"],
+    req: "Child, after draining the well with the Song of Storms.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 82 to 84.",
+    steps: [
+      "Skulltula 82 (1F, north-east): take the north-east door from the central room to the room with a Like Like.",
+      "Skulltula 83 (1F, centre): unlock the left of the two rooms in the centre and use the Boomerang.",
+      "Skulltula 84 (1F, centre): unlock the right one, use the Lens to walk around the pit and use the Boomerang."
+    ]
+  },
+  { id: "gs21", type: "skulltula", age: "adult", tod: "any", region: "Kakariko Graveyard",
+    title: "Shadow Temple — 5 Gold Skulltulas",
+    requiresGear: ["g_master_sword", "g_nocturne", "g_dins_fire", "g_lens", "g_bow", "g_hookshot", "g_longshot", "g_hover_boots", "g_magic", "g_iron_boots", "g_bombs", "g_lullaby"],
+    req: "Adult. Floor numbers are given as GameFAQs (CyricZ) / Thonky where they differ. Some items listed are what the GameFAQs walkthrough route uses; the game may not force all of them.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 85 to 89.",
+    steps: [
+      "Skulltula 85 (B3 / B4): room with invisible spinning blades: on the wall.",
+      "Skulltula 86 (B3 / B4): room with the falling spiked panels: in a small alcove.",
+      "Skulltula 87 (B3 / B4): room with the huge skull with the burning top: behind the skull.",
+      "Skulltula 88 (B3 / B4): boat room, left corner facing the bow of the boat. Longshot or Scarecrow's Song.",
+      "Skulltula 89 (B3 / B4): after the boat, past the fire walls, behind the three spinning skulls."
+    ]
+  },
+  { id: "gs22", type: "skulltula", age: "adult", tod: "night", region: "Gerudo Fortress",
+    title: "Gerudo Fortress — 2 Gold Skulltulas",
+    requiresGear: ["g_master_sword", "g_gerudo_card", "g_longshot", "g_epona"],
+    req: "Adult, night, with the Membership Card.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 90 to 91.",
+    steps: [
+      "Skulltula 90 (adult, night): on the farthest target at the horseback archery range.",
+      "Skulltula 91 (adult, night): on the stone wall at the back of the fortress."
+    ]
+  },
+  { id: "gs23", type: "skulltula", age: "either", tod: "any", region: "Desert Colossus",
+    title: "Haunted Wasteland and Desert Colossus — 4 Gold Skulltulas",
+    requiresGear: ["g_master_sword", "g_gerudo_card", "g_longshot", "g_requiem", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"], "g_lens", "g_beans", "g_magic", "g_phantom_ganon"],
+    req: "Plant a bean as child in the Colossus soft soil. Going back to child Link needs the Forest Temple beaten first.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 92 to 95.",
+    steps: [
+      "Skulltula 92 (adult): Wasteland: inside the stone structure with the Poe guide, in plain sight.",
+      "Skulltula 93 (child): Colossus: drop Bugs into the soft soil by the Spirit Temple entrance.",
+      "Skulltula 94 (adult, night): Colossus: in a tree near the empty oasis. Longshot it.",
+      "Skulltula 95 (adult, night): Colossus: ride the bean plant and hop off as it passes a rock."
+    ]
+  },
+  { id: "gs24", type: "skulltula", age: "either", tod: "any", region: "Desert Colossus",
+    title: "Spirit Temple — 5 Gold Skulltulas",
+    requiresGear: ["g_master_sword", "g_requiem", "g_silver_gauntlets", "g_time", "g_scarecrow", "g_hookshot", "g_longshot", "g_boomerang"],
+    req: "Three as child, two as adult. Floor numbers are given as GameFAQs (CyricZ) / Thonky where they differ.",
+    guide: "https://gamefaqs.gamespot.com/n64/197771-the-legend-of-zelda-ocarina-of-time/faqs/21898",
+    desc: "Gold Skulltulas 96 to 100.",
+    steps: [
+      "Skulltula 96 (child, 1F): on the grating beyond the pit.",
+      "Skulltula 97 (child, 2F / 1F): at the top of the climbable wall in the Lizalfos area, turn around (Thonky: opposite a brick climbing wall).",
+      "Skulltula 98 (child, 2F): in the room before the Iron Knuckle fight, above and behind you (over the door).",
+      "Skulltula 99 (adult, 1F): rolling boulder room: play the Song of Time to move the blue block from the niche.",
+      "Skulltula 100 (adult, 2F / 3F): big statue room: climb the left staircase (facing the statue), play Scarecrow's Song and Longshot to Pierre."
+    ]
+  },
+  { id: "f1", type: "fairy", age: "child", tod: "any", region: "Death Mountain",
+    title: "Great Fairy — Magic Meter (Death Mountain summit)",
+    requiresGear: ["g_lullaby", "g_ocarina", "g_bombs"],
+    req: "Bring a shield against the falling rocks.",
+    guide: "https://www.thonky.com/ocarina-of-time/death-mountain-trail",
+    desc: "Gives you the magic meter and the magic spin attack.",
+    steps: [
+      "Climb Death Mountain Trail past Goron City, bombing the boulders, with your shield up where rocks fall.",
+      "Climb the rock face at the top and bomb the wall to open the fountain.",
+      "Stand on the Triforce mark and play Zelda's Lullaby to call the Great Fairy."
+    ]
+  },
+  { id: "f2", type: "fairy", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Great Fairy — Double Magic (Death Mountain Crater)",
+    requiresGear: ["g_lullaby", "g_ocarina", "g_master_sword", "g_hammer", "g_hookshot", "g_goron_tunic"],
+    req: "Adult.",
+    guide: "https://www.thonky.com/ocarina-of-time/death-mountain-crater",
+    desc: "Doubles the magic meter.",
+    steps: [
+      "From the Fire Temple entrance side of the crater, turn left and Hookshot across the broken bridge.",
+      "Cross the next bridge to the left and pound the boulders in front of the tunnel with the Megaton Hammer.",
+      "Stand on the Triforce mark and play Zelda's Lullaby to call the Great Fairy."
+    ]
+  },
+  { id: "f3", type: "fairy", age: "adult", tod: "any", region: "Ganon's Castle",
+    title: "Great Fairy — Double Defense (outside Ganon's Castle)",
+    requiresGear: ["g_lullaby", "g_ocarina", "g_golden_gauntlets"],
+    req: "Adult. Needs the Golden Gauntlets from inside Ganon's Castle.",
+    guide: "https://www.thonky.com/ocarina-of-time/ganons-castle",
+    desc: "Halves the damage you take.",
+    steps: [
+      "Leave Ganon's Castle, cross the bridge, and go left past the boulders to the tall stone pillar at the end of the dirt path.",
+      "Lift the pillar and go into the cave.",
+      "Stand on the Triforce mark and play Zelda's Lullaby to call the Great Fairy."
+    ]
+  },
+  { id: "f4", type: "fairy", age: "child", tod: "any", region: "Hyrule Castle",
+    title: "Great Fairy — Din's Fire (Hyrule Castle)",
+    requiresGear: ["g_lullaby", "g_ocarina", "g_bombs"],
+    req: "Child.",
+    guide: "https://www.thonky.com/ocarina-of-time/before-temple-time",
+    desc: "A ring of fire; also lights torches. Uses magic.",
+    steps: [
+      "Climb the vines at Hyrule Castle and drop past the gates, as when you looked for Talon.",
+      "Go to the dead end with the boulder, bomb it and go through the crawlspace.",
+      "Stand on the Triforce mark and play Zelda's Lullaby to call the Great Fairy."
+    ]
+  },
+  { id: "f5", type: "fairy", age: "child", tod: "any", region: "Zora's Fountain",
+    title: "Great Fairy — Farore's Wind (Zora's Fountain)",
+    requiresGear: ["g_lullaby", "g_ocarina", "g_bombs", "g_bottle_1"],
+    req: "Child.",
+    guide: "https://www.thonky.com/ocarina-of-time/before-temple-time",
+    desc: "A warp point you set yourself.",
+    steps: [
+      "In Zora's Fountain, find the platform with a boulder near the wall and bomb it.",
+      "Go into the cave it opens.",
+      "Stand on the Triforce mark and play Zelda's Lullaby to call the Great Fairy."
+    ]
+  },
+  { id: "f6", type: "fairy", age: "either", tod: "any", region: "Desert Colossus",
+    title: "Great Fairy — Nayru's Love (Desert Colossus)",
+    requiresGear: ["g_lullaby", "g_ocarina", "g_bombs", "g_requiem"],
+    req: "Reach the Colossus with the Requiem of Spirit.",
+    guide: "https://www.thonky.com/ocarina-of-time/journey-desert-colossus",
+    desc: "A protective barrier. Uses magic.",
+    steps: [
+      "On the north side of the Desert Colossus, near the palm trees, bomb the cracked wall.",
+      "Go inside.",
+      "Stand on the Triforce mark and play Zelda's Lullaby to call the Great Fairy."
+    ]
+  },
+  { id: "t1", type: "trade", age: "child", tod: "any", region: "Hyrule Castle Town",
+    title: "Child Mask Trading (to the Mask of Truth)",
+    requiresGear: ["g_lullaby", "g_barinade"],
+    req: "Child. The Happy Mask Shop opens once you show Zelda's letter to the soldier at the Death Mountain gate. The Bunny Hood can only be sold after Jabu-Jabu. After each sale, pay the shop (prices not yet checked against a source).",
+    guide: "https://www.thonky.com/ocarina-of-time/mask-trading-sequence",
+    desc: "Borrow and sell each mask in turn to unlock the Mask of Truth.",
+    steps: [
+      "Show Zelda's letter to the soldier at the Death Mountain gate in Kakariko Village.",
+      "Keaton Mask: borrow it, wear it and talk to that same soldier; he buys it.",
+      "Skull Mask: wear it and talk to the Skull Kid playing the flute (Lost Woods, left from the entrance).",
+      "Spooky Mask: by day, wear it and talk to the boy in Kakariko Graveyard.",
+      "Bunny Hood: by day find the running man near Lon Lon Ranch; at night he sits near the Gerudo Valley entrance. Wear the mask and talk to him.",
+      "Return to the shop and borrow the Mask of Truth."
+    ]
+  },
+  { id: "t2", type: "trade", age: "adult", tod: "any", region: "Death Mountain",
+    title: "Biggoron's Sword Trading Sequence",
+    requiresGear: ["g_master_sword", "g_epona", "g_beans", "g_hookshot", "g_sun", ["g_bottle_1", "g_bottle_2", "g_bottle_3", "g_bottle_4"]],
+    req: "⚠ Get the Deku Nut upgrade from the Mask of Truth BEFORE the Poacher's Saw, or it is lost on N64. Plant a Magic Bean at the Dodongo's Cavern entrance as child first. The Odd Mushroom, Eyeball Frog and Eyedrops spoil: go straight on.",
+    guide: "https://www.thonky.com/ocarina-of-time/biggoron-sword",
+    desc: "A chain of item trades ending in a two-handed sword twice as strong as the Master Sword.",
+    steps: [
+      "Kakariko: Anju gives you the Pocket Egg. Pass a day so it hatches.",
+      "Wake Talon with the Pocket Cucco (the non-brick house near the well), then return the Cucco to Anju for Cojiro.",
+      "Lost Woods: turn left from the entrance and show Cojiro to the man by the tall stump for the Odd Mushroom. It spoils within minutes.",
+      "Kakariko, daytime: go through the shop near the Death Mountain gate (left of the counter), jump the ledge, run up the stairs and give the mushroom to the woman for the Odd Potion.",
+      "Lost Woods: give the Potion to the girl where the man was; she gives you the Poacher's Saw.",
+      "Gerudo Valley: jump the broken bridge with Epona and give the Saw to the carpenter for the Broken Goron's Sword.",
+      "Death Mountain: ride the bean plant, climb past the Skulltulas and show the sword to Biggoron, right of the crater entrance, for the Prescription.",
+      "Zora's Fountain: get Blue Fire in the Ice Cavern, thaw King Zora, then show him the Prescription for the Eyeball Frog (timed).",
+      "Lake Hylia, on Epona: give the Frog to the scientist in the Lakeside Laboratory for the Eyedrops (timed).",
+      "Back to Biggoron on Death Mountain: give him the Eyedrops for the Claim Check.",
+      "Play Sun's Song six times (three days), waiting for daybreak or nightfall between plays, then show the Claim Check for Biggoron's Sword."
+    ]
+  }
+];
+
+// Ticking a card ticks its gear, and the reverse
+const CARD_TO_GEAR = {"hc1": "g_gohma", "hc2": "g_dodongo", "hc3": "g_barinade", "hc4": "g_phantom_ganon", "hc5": "g_volvagia", "hc6": "g_morpha", "hc7": "g_bongo", "hc8": "g_twinrova", "s1": "g_lullaby", "s2": "g_epona_song", "s3": "g_saria", "s4": "g_sun", "s5": "g_time", "s6": "g_storms", "s7": "g_minuet", "s8": "g_bolero", "s9": "g_serenade", "s10": "g_requiem", "s11": "g_nocturne", "s12": "g_prelude", "s13": "g_scarecrow", "b1": "g_bottle_1", "b2": "g_bottle_2", "b3": "g_bottle_3", "b4": "g_bottle_4", "e1": "g_kokiri_sword", "e2": "g_deku_shield", "e3": "g_hylian_shield", "e4": "g_slingshot", "e5": "g_ocarina", "e6": "g_bracelet", "e7": "g_bombs", "e8": "g_boomerang", "e9": "g_silver_scale", "e10": "g_sticks_1", "e11": "g_sticks_2", "e12": "g_nuts_1", "e13": "g_nuts_2", "e14": "g_seeds_1", "e15": "g_seeds_2", "e16": "g_bombbag_30", "e17": "g_bombbag_40", "e18": "g_beans", "e19": "g_wallet_adult", "e20": "g_agony", "e21": "g_wallet_giant", "e22": "g_master_sword", "e23": "g_hookshot", "e24": "g_goron_tunic", "e25": "g_bow", "e26": "g_hammer", "e27": "g_iron_boots", "e28": "g_zora_tunic", "e29": "g_longshot", "e30": "g_lens", "e31": "g_hover_boots", "e32": "g_gerudo_card", "e33": "g_silver_gauntlets", "e34": "g_mirror_shield", "e35": "g_golden_scale", "e36": "g_quiver_40", "e37": "g_quiver_50", "e38": "g_fire_arrows", "e39": "g_ice_arrows", "e40": "g_light_arrows", "e41": "g_golden_gauntlets", "e42": "g_giants_knife", "e43": "g_epona", "f1": "g_magic", "f2": "g_double_magic", "f3": "g_double_defense", "f4": "g_dins_fire", "f5": "g_farore", "f6": "g_nayru", "t1": "g_mask_truth", "t2": "g_biggoron", "e44": "g_bombchus", "e45": "g_huge_rupee"};
+
+// Old step key -> current step key, so reworded steps stay ticked. One hop only.
+const LEGACY_STEP_KEYS = {"s2~8b8d5f": "s2~1tbdhjn", "e7~cbzqu7": "e7~305vxr", "e8~vo82hp": "e8~1tnqfun", "e30~zriez8": "e30~1hyqng5", "e30~o7ibys": "e30~ceakc6", "e31~1h4rtdl": "e31~1xkuhpi", "e33~b3grsj": "e33~wc7haw", "e34~fshbg1": "e34~1urk07x", "e13~9snsyn": "e13~1d131rg"};
+
+// Short stable hash of a step's text, so a reordered step keeps its tick
+function hashText(t) {
+  let h = 5381;
+  for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+</script>
+
+<script id="app">
+{ const v = document.getElementById("app-version"); if (v) v.textContent = "v" + APP_VERSION; }
+
+const TYPES = {
+  container: { tag: "Heart Container", title: "Boss Heart Containers" },
+  heart: { tag: "Piece of Heart", title: "Pieces of Heart" },
+  skulltula: { tag: "Gold Skulltula", title: "Gold Skulltulas" },
+  bottle: { tag: "Bottle", title: "Bottles" },
+  song: { tag: "Song", title: "Songs" },
+  fairy: { tag: "Great Fairy", title: "Great Fairies" },
+  gear: { tag: "Equipment", title: "Equipment and Upgrades" },
+  trade: { tag: "Trade", title: "Trade Sequences" }
+};
+const AGE_LABEL = { child: "Child", adult: "Adult", either: "Child + Adult" };
+const TOD_LABEL = { day: "Day", night: "Night", any: "Day or Night" };
+
+const ITEM_BY_ID = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const GEAR_BY_ID = Object.fromEntries(GEAR_ITEMS.map(g => [g.id, g]));
+const GEAR_TO_CARD = Object.fromEntries(Object.entries(CARD_TO_GEAR).map(([c, g]) => [g, c]));
+const ORDER = Object.fromEntries(ITEMS.map((i, n) => [i.id, n]));
+
+// "Unlocks": cards that require the gear a card gives
+const UNLOCKS = {};
+for (const item of ITEMS) {
+  for (const r of item.requiresGear || []) {
+    if (Array.isArray(r) || !GEAR_TO_CARD[r]) continue;
+    (UNLOCKS[GEAR_TO_CARD[r]] = UNLOCKS[GEAR_TO_CARD[r]] || []).push(item.id);
+  }
+}
+
+// ==================== STATE ====================
+const KEYS = {
+  checked: "oot_checked", sub: "oot_substeps", open: "oot_open_steps", gear: "oot_gear",
+  inv: "oot_inv_open", hide: "oot_hide_completed", notes: "oot_notes", ui: "oot_ui"
+};
+function load(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v === null || v === undefined ? fallback : v; } catch (e) { return fallback; }
+}
+function stepKey(item, idx) { return `${item.id}~${hashText(item.steps[idx])}`; }
+
+// Tick the token boxes from the Skulltulas you have ticked. Only ever adds, so a box ticked by hand stays.
+function syncTokens() {
+  let n = 0;
+  for (const it of ITEMS) {
+    if (it.type !== "skulltula") continue;
+    n += checkedSet.has(it.id) ? it.steps.length : it.steps.filter((_, i) => subCheckedSet.has(stepKey(it, i))).length;
+  }
+  for (const need of [10, 20, 30, 40, 50, 100]) if (n >= need) ownedGearSet.add(`g_tokens_${need}`);
+}
+
+let checkedSet, subCheckedSet, openStepsSet, ownedGearSet, notes, ui, invOpen, hideCompleted;
+const notesOpen = new Set();
+let forceShowId = null;
+let jumpFilterSig = null;
+
+// Rebuild state from known-good values only. Used on load and on import,
+// so a hand-edited save file cannot inject anything into the page.
+function setState(raw) {
+  const arr = v => (Array.isArray(v) ? v.filter(x => typeof x === "string") : []);
+  const validSteps = new Set(ITEMS.flatMap(i => i.steps.map((_, n) => stepKey(i, n))));
+  checkedSet = new Set(arr(raw.checked).filter(id => Object.hasOwn(ITEM_BY_ID, id)));
+  // Keys this version does not know are kept (not shown), so a rewording can never delete a tick
+  subCheckedSet = new Set(arr(raw.substeps).map(k => Object.hasOwn(LEGACY_STEP_KEYS, k) ? LEGACY_STEP_KEYS[k] : k).filter(k => validSteps.has(k) || /^[a-z]+\d+~[a-z0-9]+$/.test(k)));
+  openStepsSet = new Set(arr(raw.openSteps).filter(id => Object.hasOwn(ITEM_BY_ID, id)));
+  ownedGearSet = new Set(arr(raw.gear).filter(id => Object.hasOwn(GEAR_BY_ID, id)));
+  notes = {};
+  for (const [id, v] of Object.entries(raw.notes && typeof raw.notes === "object" ? raw.notes : {})) {
+    if (Object.hasOwn(ITEM_BY_ID, id) && typeof v === "string" && v.trim()) notes[id] = v.slice(0, 5000);
+  }
+  const u = raw.ui && typeof raw.ui === "object" ? raw.ui : {};
+  ui = { sort: u.sort === "closest" ? "closest" : "default", group: u.group === "type" ? "type" : "region" };
+  invOpen = raw.invOpen !== false;
+  hideCompleted = raw.hideCompleted !== false;
+  for (const id of checkedSet) if (CARD_TO_GEAR[id]) ownedGearSet.add(CARD_TO_GEAR[id]);
+  for (const g of ownedGearSet) if (GEAR_TO_CARD[g]) checkedSet.add(GEAR_TO_CARD[g]);
+  syncTokens();
+}
+setState({
+  checked: load(KEYS.checked, []), substeps: load(KEYS.sub, []), openSteps: load(KEYS.open, []), gear: load(KEYS.gear, []),
+  notes: load(KEYS.notes, {}), ui: load(KEYS.ui, {}), invOpen: load(KEYS.inv, true), hideCompleted: load(KEYS.hide, true)
+});
+
+function save() {
+  try {
+    const out = {
+      checked: [...checkedSet], sub: [...subCheckedSet], open: [...openStepsSet], gear: [...ownedGearSet],
+      inv: invOpen, hide: hideCompleted, notes, ui
+    };
+    for (const [k, v] of Object.entries(out)) localStorage.setItem(KEYS[k], JSON.stringify(v));
+  } catch (e) {}
+}
+
+// ==================== HELPERS ====================
+function reqOwned(r) { return Array.isArray(r) ? r.some(id => ownedGearSet.has(id)) : ownedGearSet.has(r); }
+function gearName(id) { return GEAR_BY_ID[id] ? GEAR_BY_ID[id].label : id; }
+function reqLabel(r) { return Array.isArray(r) ? r.map(gearName).join(" or ") : gearName(r); }
+function missingCount(item) { return (item.requiresGear || []).filter(r => !reqOwned(r)).length; }
+function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function isDone(item) { return checkedSet.has(item.id); }
+function gearSourceText(id) {
+  if (GEAR_TO_CARD[id]) return `Get it from the checklist entry: ${ITEM_BY_ID[GEAR_TO_CARD[id]].title}`;
+  return GEAR_BY_ID[id].how || "";
+}
+function stepProgress(item) { return item.steps.filter((_, n) => subCheckedSet.has(stepKey(item, n))).length / item.steps.length; }
+// Ready items first, then most sub-steps done, then fewest missing; ties keep game order
+function compareClosest(a, b) {
+  const ma = missingCount(a), mb = missingCount(b);
+  if ((ma === 0) !== (mb === 0)) return ma === 0 ? -1 : 1;
+  return stepProgress(b) - stepProgress(a) || ma - mb || ORDER[a.id] - ORDER[b.id];
+}
+function sortItems(list) { return ui.sort === "closest" ? [...list].sort(compareClosest) : list; }
+
+// ==================== ACTIONS ====================
+function markItemChecked(id, checked) {
+  if (checked) checkedSet.add(id); else checkedSet.delete(id);
+  const g = CARD_TO_GEAR[id];
+  if (g) { if (checked) ownedGearSet.add(g); else ownedGearSet.delete(g); }
+  syncTokens();
+}
+function toggleGear(gearId) {
+  const own = !ownedGearSet.has(gearId);
+  if (own) ownedGearSet.add(gearId); else ownedGearSet.delete(gearId);
+  const card = GEAR_TO_CARD[gearId];
+  if (card) { if (own) checkedSet.add(card); else checkedSet.delete(card); }
+  syncTokens();
+  save(); render();
+  if (own && card && hideCompleted) showUndoToast(card);
+}
+function setAllGear(checked) {
+  if (!checked && !confirm("Clear all gear? Cards linked to gear (such as songs and bosses) are unticked too.")) return;
+  if (checked) GEAR_ITEMS.forEach(g => ownedGearSet.add(g.id)); else ownedGearSet.clear();
+  for (const card of Object.keys(CARD_TO_GEAR)) { if (checked) checkedSet.add(card); else checkedSet.delete(card); }
+  save(); render();
+}
+function toggleInventoryPanel() { invOpen = !invOpen; save(); renderInventory(); }
+
+function toggleItem(id) {
+  const now = !checkedSet.has(id);
+  markItemChecked(id, now);
+  save(); render();
+  if (now && hideCompleted) showUndoToast(id);
+}
+let toastTimer = null;
+function showUndoToast(id) {
+  const t = document.getElementById("toast");
+  t.innerHTML = `Marked <strong>${escHtml(ITEM_BY_ID[id].title)}</strong> complete (hidden). <button type="button" onclick="undoComplete('${id}')">Undo</button>`;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 6000);
+}
+function undoComplete(id) {
+  markItemChecked(id, false);
+  document.getElementById("toast").classList.remove("show");
+  save(); render();
+}
+function toggleSubStep(subId, parentId) {
+  if (subCheckedSet.has(subId)) subCheckedSet.delete(subId); else subCheckedSet.add(subId);
+  const p = ITEM_BY_ID[parentId];
+  // Unticking a single step deliberately leaves the card (and its gear) ticked
+  if (p.steps.every((_, n) => subCheckedSet.has(stepKey(p, n)))) markItemChecked(parentId, true);
+  syncTokens();
+  save(); render();
+}
+function toggleStepsPanel(id) { if (openStepsSet.has(id)) openStepsSet.delete(id); else openStepsSet.add(id); save(); render(); }
+function toggleAllSteps(expand) { if (expand) ITEMS.forEach(i => openStepsSet.add(i.id)); else openStepsSet.clear(); save(); render(); }
+function toggleNotes(id) { if (notesOpen.has(id)) notesOpen.delete(id); else notesOpen.add(id); render(); }
+function setNote(id, value) {
+  if (value.trim()) notes[id] = value; else delete notes[id];
+  save(); // no full re-render, so typing isn't interrupted
+}
+function onHideCompletedChange() { hideCompleted = document.getElementById("hide-completed-filter").checked; forceShowId = null; save(); render(); }
+function onGroupChange() { ui.group = document.getElementById("group-mode").value; save(); render(); }
+function onSortChange() { ui.sort = document.getElementById("sort-mode").value; save(); render(); }
+
+function jumpTo(id) {
+  if (!ITEM_BY_ID[id]) return;
+  // Remember where we were so the browser Back button returns here
+  try { history.replaceState({ y: window.scrollY, force: forceShowId, sig: jumpFilterSig }, ""); } catch (e) {}
+  forceShowId = id;
+  jumpFilterSig = JSON.stringify(readFilters());
+  render();
+  try { history.pushState({ jump: id }, ""); } catch (e) {}
+  const el = document.getElementById(`item-${id}`);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
+}
+window.addEventListener("popstate", e => {
+  const st = e.state;
+  if (!st || st.y === undefined) return;
+  forceShowId = st.force || null;
+  jumpFilterSig = st.sig || null;
+  render();
+  window.scrollTo(0, st.y);
+});
+
+function resetProgress() {
+  if (!confirm("Reset all ticked cards, gear and sub-steps? (Notes are kept.)")) return;
+  checkedSet.clear(); subCheckedSet.clear(); ownedGearSet.clear();
+  save(); render();
+}
+
+// ==================== EXPORT / IMPORT ====================
+function buildExport() {
+  return {
+    app: "oot-checklist", version: APP_VERSION, exportedAt: new Date().toISOString(),
+    checked: [...checkedSet], substeps: [...subCheckedSet], gear: [...ownedGearSet], notes,
+    openSteps: [...openStepsSet], hideCompleted, invOpen, ui
+  };
+}
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(buildExport(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `oot-progress-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function checkSave(data) {
+  if (!data || data.app !== "oot-checklist") throw new Error("This file isn't an Ocarina of Time checklist save.");
+}
+function applyImport(data) {
+  checkSave(data);
+  setState(data); save(); render();
+}
+function importProgress(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      checkSave(data);
+      if (confirm("Replace your current progress with the imported file?")) applyImport(data);
+    } catch (e) { alert("Couldn't import: " + e.message); }
+    input.value = "";
+  };
+  reader.onerror = () => { alert("Couldn't read that file."); input.value = ""; };
+  reader.readAsText(file);
+}
+
+// ==================== RENDERING ====================
+function itemLink(id) {
+  const it = ITEM_BY_ID[id];
+  return `<span class="link-chip ${isDone(it) ? "done" : ""}" role="button" tabindex="0" onclick="jumpTo('${id}')">${escHtml(it.title)}</span>`;
+}
+// "[[hc1|text]]" inside a step becomes a link to that card
+function linkifyStep(text) {
+  return escHtml(text).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, id, label) =>
+    `<a class="step-link" role="button" tabindex="0" onclick="event.preventDefault();event.stopPropagation();jumpTo('${id}')">${label}</a>`);
+}
+
+function renderInventory() {
+  document.getElementById("inventory-panel").style.display = invOpen ? "block" : "none";
+  document.getElementById("owned-summary").textContent = `${ownedGearSet.size} / ${GEAR_ITEMS.length} on hand`;
+  const groups = {};
+  for (const g of GEAR_ITEMS) (groups[g.group] = groups[g.group] || []).push(g);
+  let html = "";
+  for (const [name, list] of Object.entries(groups)) {
+    html += `<div class="inv-group-title">${name}</div><div class="inv-grid">`;
+    for (const g of list) {
+      const own = ownedGearSet.has(g.id);
+      const src = gearSourceText(g.id);
+      const card = GEAR_TO_CARD[g.id];
+      html += `
+        <label class="inv-item ${own ? "owned" : ""}" title="${escHtml(src)}">
+          <input type="checkbox" ${own ? "checked" : ""} onchange="toggleGear('${g.id}')" />
+          <span class="inv-text"><span class="inv-label">${escHtml(g.label)}</span><span class="inv-how">${escHtml(src)}</span>${card ? `<span class="inv-jump"><a href="#" onclick="event.preventDefault();event.stopPropagation();jumpTo('${card}')">${escHtml(ITEM_BY_ID[card].title)}</a></span>` : ""}</span>
+        </label>`;
+    }
+    html += `</div>`;
+  }
+  document.getElementById("inventory-grid-container").innerHTML = html;
+}
+
+function updateStats() {
+  const count = type => {
+    const all = ITEMS.filter(i => i.type === type);
+    return [all.filter(isDone).length, all.length];
+  };
+  const [hp] = count("heart"), [hc] = count("container");
+  const card = (label, value) => `<div class="stat-card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div></div>`;
+  let html = card("Total Hearts", `${3 + hc + Math.floor(hp / 4)}${hp % 4 ? ` (+${hp % 4}/4)` : ""} / 20`);
+  for (const [type, t] of Object.entries(TYPES)) {
+    const [done, total] = count(type);
+    if (total) html += card(t.title, `${done} / ${total}`);
+  }
+  html += card("Collected Gear", `${ownedGearSet.size} / ${GEAR_ITEMS.length}`);
+  document.getElementById("stats").innerHTML = html;
+}
+
+function renderCard(item, query) {
+  const done = isDone(item);
+  const open = openStepsSet.has(item.id) || Boolean(query);
+  const missing = missingCount(item);
+  const doneSteps = item.steps.filter((_, n) => subCheckedSet.has(stepKey(item, n))).length;
+
+  const chips = (item.requiresGear || []).map(r => {
+    const own = reqOwned(r);
+    const ids = Array.isArray(r) ? r : [r];
+    const src = ids.map(id => GEAR_TO_CARD[id]).find(Boolean);
+    const tip = ids.map(id => `${gearName(id)}: ${gearSourceText(id)}`).join(" | ");
+    const click = !own && src ? ` clickable" role="button" tabindex="0" onclick="jumpTo('${src}')` : "";
+    return `<span class="gear-chip ${own ? "have" : "need"}${click}" title="${escHtml(tip)}">${own ? "✓" : "✗"} ${escHtml(reqLabel(r))}</span>`;
+  }).join("");
+
+  // For every missing requirement: where it comes from, shown in the open
+  const howTo = (item.requiresGear || []).filter(r => !reqOwned(r)).map(r => {
+    const parts = (Array.isArray(r) ? r : [r]).map(id => {
+      const src = GEAR_TO_CARD[id];
+      return `<b>${escHtml(gearName(id))}</b>${src ? " " + itemLink(src) : ": " + escHtml(gearSourceText(id))}`;
+    });
+    return `<div class="how-line">${parts.join(" <i>or</i> ")}</div>`;
+  }).join("");
+  const unlocks = UNLOCKS[item.id] || [];
+
+  const steps = item.steps.map((text, n) => {
+    const key = stepKey(item, n);
+    const sub = subCheckedSet.has(key);
+    return `
+      <label class="sub-item ${sub ? "done" : ""}">
+        <input type="checkbox" class="sub-check" ${sub ? "checked" : ""} onchange="toggleSubStep('${key}', '${item.id}')" />
+        <span class="step-num">${n + 1}.</span>
+        <span class="step-text">${linkifyStep(text)}</span>
+      </label>`;
+  }).join("");
+
+  const hasNote = Boolean(notes[item.id]);
+  return `
+    <div class="item ${done ? "checked" : ""}" id="item-${item.id}">
+      <input type="checkbox" class="main-check" ${done ? "checked" : ""} onchange="toggleItem('${item.id}')" />
+      <div class="item-body">
+        <div class="item-header">
+          <span class="item-title" role="button" tabindex="0" title="Show or hide steps" onclick="toggleStepsPanel('${item.id}')">${escHtml(item.title)}</span>
+          <span class="tag ${item.type}">${TYPES[item.type].tag}</span>
+          <span class="tag day">${AGE_LABEL[item.age]}</span>
+          <span class="tag tod">${TOD_LABEL[item.tod]}</span>
+          ${missing === 0 ? `<span class="tag ready">Have Gear</span>` : `<span class="tag missing">Missing ${missing}</span>`}
+          ${hasNote ? `<span class="tag note">📝 Note</span>` : ""}
+        </div>
+        <div class="item-desc">${escHtml(item.desc)}</div>
+        <div class="req-block">
+          ${chips ? `<div class="req-row"><span class="req-label">Required</span>${chips}</div>` : ""}
+          <div class="req-row"><span class="req-label">Conditions</span><span class="cond-text">${escHtml(item.req)}</span></div>
+          ${howTo ? `<div class="req-row how-row"><span class="req-label">How to get</span><div class="how-list">${howTo}</div></div>` : ""}
+          ${unlocks.length ? `<div class="req-row"><span class="req-label">Unlocks</span>${unlocks.map(itemLink).join("")}</div>` : ""}
+        </div>
+        <div class="item-meta">
+          <a href="${escHtml(item.guide)}" target="_blank" rel="noopener noreferrer">Guide Link ↗</a>
+          <button type="button" class="toggle-steps-btn" onclick="toggleStepsPanel('${item.id}')">${open ? "Hide Steps" : "Steps"} (${doneSteps}/${item.steps.length})</button>
+          <button type="button" class="toggle-steps-btn" onclick="toggleNotes('${item.id}')">${notesOpen.has(item.id) ? "Close Notes" : hasNote ? "Edit Notes" : "Add Notes"}</button>
+        </div>
+        ${notesOpen.has(item.id) ? `<textarea class="notes-box" placeholder="Your notes for this item (saved automatically)..." oninput="setNote('${item.id}', this.value)">${escHtml(notes[item.id] || "")}</textarea>` : ""}
+        <div class="sub-checklist ${open ? "open" : ""}">${steps}</div>
+      </div>
+    </div>`;
+}
+
+function readFilters() {
+  const val = id => document.getElementById(id).value;
+  return {
+    query: val("search").trim().toLowerCase(), type: val("type-filter"), age: val("age-filter"), tod: val("tod-filter"),
+    region: val("region-filter"), status: val("status-filter"), ownedOnly: document.getElementById("owned-only-filter").checked
+  };
+}
+function matches(item, f) {
+  if (f.type !== "all" && item.type !== f.type) return false;
+  if (f.region !== "all" && item.region !== f.region) return false;
+  if (f.age !== "all" && item.age !== f.age && item.age !== "either") return false;
+  if (f.tod !== "all" && item.tod !== f.tod && item.tod !== "any") return false;
+  if (f.ownedOnly && missingCount(item) > 0) return false;
+  if (f.status === "checked" && !isDone(item)) return false;
+  if (f.status === "unchecked" && isDone(item)) return false;
+  if (hideCompleted && isDone(item) && f.status !== "checked") return false;
+  if (f.query) {
+    const hay = [item.title, item.desc, item.region, item.req, ...(item.requiresGear || []).map(reqLabel), ...item.steps, notes[item.id] || ""].join(" ").toLowerCase();
+    if (!hay.includes(f.query)) return false;
+  }
+  return true;
+}
+
+function renderChecklist(f) {
+  const filtered = ITEMS.filter(i => i.id === forceShowId || matches(i, f));
+  if (!filtered.length) {
+    return `<div class="empty-state">No matching items found.${hideCompleted ? " (Completed items are hidden — untick “Hide Completed” to see them.)" : ""}</div>`;
+  }
+  const byType = ui.group === "type";
+  const keyOf = i => byType ? i.type : i.region;
+  const groups = {};
+  for (const item of filtered) (groups[keyOf(item)] = groups[keyOf(item)] || []).push(item);
+  const keys = byType ? Object.keys(TYPES).filter(k => groups[k]) : Object.keys(groups);
+  return keys.map(key => {
+    const all = ITEMS.filter(i => keyOf(i) === key);
+    const done = all.filter(isDone).length;
+    const pct = Math.round((done / all.length) * 100);
+    return `
+      <div class="section-title">
+        <span>${byType ? TYPES[key].title : escHtml(key)}</span>
+        <span class="section-count">${done} / ${all.length} collected · ${pct}%</span>
+      </div>
+      <div class="region-progress"><div style="width:${pct}%"></div></div>
+      <div class="checklist">${sortItems(groups[key]).map(i => renderCard(i, f.query)).join("")}</div>`;
+  }).join("");
+}
+
+function render() {
+  // A jumped-to item stays visible only until a filter or search changes
+  if (forceShowId && JSON.stringify(readFilters()) !== jumpFilterSig) forceShowId = null;
+  const y = window.scrollY;
+  renderInventory();
+  updateStats();
+  document.getElementById("hide-completed-filter").checked = hideCompleted;
+  document.getElementById("sort-mode").value = ui.sort;
+  document.getElementById("group-mode").value = ui.group;
+  document.getElementById("app").innerHTML = renderChecklist(readFilters());
+  if (window.scrollY !== y) window.scrollTo(0, y); // keep your place after clicks
+}
+
+// Keyboard support: Enter/Space activates anything marked role="button"
+document.addEventListener("keydown", e => {
+  const el = e.target;
+  if ((e.key === "Enter" || e.key === " ") && el && el.getAttribute && el.getAttribute("role") === "button") {
+    e.preventDefault();
+    el.click();
+  }
+});
+
+// Build the category and region lists from the data
+{
+  const typeSel = document.getElementById("type-filter");
+  typeSel.innerHTML = `<option value="all">All Categories (${ITEMS.length})</option>` + Object.entries(TYPES)
+    .map(([k, t]) => [k, t, ITEMS.filter(i => i.type === k).length]).filter(x => x[2])
+    .map(([k, t, n]) => `<option value="${k}">${t.title} (${n})</option>`).join("");
+  document.getElementById("region-filter").innerHTML = `<option value="all">All Regions</option>` +
+    [...new Set(ITEMS.map(i => i.region))].map(r => `<option value="${escHtml(r)}">${escHtml(r)}</option>`).join("");
+}
+
+render();
+</script>
+</body>
+</html>
