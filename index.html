@@ -275,12 +275,12 @@
     .counter button:hover { border-color: var(--accent); }
 
     .toast {
-      position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%) translateY(150%);
+      position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%) translateY(150%); visibility: hidden;
       background: #2a2145; border: 1px solid var(--accent); color: var(--text); padding: 0.65rem 0.9rem;
-      border-radius: 10px; font-size: 0.88rem; z-index: 200; transition: transform 0.2s; max-width: 92vw;
+      border-radius: 10px; font-size: 0.88rem; z-index: 200; transition: transform 0.2s, visibility 0.2s; max-width: 92vw;
       display: flex; gap: 0.75rem; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,0.45);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.show { transform: translateX(-50%) translateY(0); visibility: visible; }
     .toast button { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 0.3rem 0.7rem; font-weight: 700; cursor: pointer; }
     [role="button"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
@@ -368,7 +368,7 @@
 
 <script id="data">
 // Bump this on each release; it is shown next to the title and saved in exports.
-const APP_VERSION = "0.10.0";
+const APP_VERSION = "0.10.1";
 
 // "how" is shown for gear that has no card of its own yet
 const GEAR_ITEMS = [
@@ -2155,12 +2155,16 @@ function load(key, fallback) {
 function stepKey(item, idx) { return `${item.id}~${hashText(item.steps[idx])}`; }
 
 // Tick the token boxes from the Skulltulas you have ticked. Only ever adds, so a box ticked by hand stays.
-function syncTokens() {
+function skulltulaCount() {
   let n = 0;
   for (const it of ITEMS) {
     if (it.type !== "skulltula") continue;
     n += checkedSet.has(it.id) ? it.steps.length : it.steps.filter((_, i) => subCheckedSet.has(stepKey(it, i))).length;
   }
+  return n;
+}
+function syncTokens() {
+  const n = skulltulaCount();
   for (const need of [10, 20, 30, 40, 50, 100]) if (n >= need) ownedGearSet.add(`g_tokens_${need}`);
 }
 
@@ -2400,7 +2404,7 @@ function updateStats() {
   let html = card("Total Hearts", `${3 + hc + Math.floor(hp / 4)}${hp % 4 ? ` (+${hp % 4}/4)` : ""} / 20`);
   for (const [type, t] of Object.entries(TYPES)) {
     const [done, total] = count(type);
-    if (total) html += card(t.title, `${done} / ${total}`);
+    if (total) html += card(t.title, type === "skulltula" ? `${skulltulaCount()} / 100` : `${done} / ${total}`);
   }
   html += card("Collected Gear", `${ownedGearSet.size} / ${GEAR_ITEMS.length}`);
   document.getElementById("stats").innerHTML = html;

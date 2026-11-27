@@ -94,4 +94,16 @@ ctx.FileReader = function () { this.readAsText = f => { this.result = f.text; th
 T.importProgress({ files: [{ text: '{"app":"mm3d-tracker"}' }], value: "x" });
 assert(asked === 0 && alerted.includes("isn't"), "no replace question for a wrong file");
 
+// The Skulltula counter counts the 100 Skulltulas, not the area cards
+const stat = () => el("stats").innerHTML.match(/Gold Skulltulas<\/div><div class="stat-value">([^<]*)/)[1];
+T.applyImport({ app: "oot-checklist" }); render();
+assert.strictEqual(stat(), "0 / 100");
+T.toggleSubStep(T.stepKey(T.ITEM_BY_ID.gs1, 0), "gs1");
+assert.strictEqual(stat(), "1 / 100", "one ticked step counts one");
+T.toggleItem("gs2");
+assert.strictEqual(stat(), "5 / 100", "a ticked card counts all its Skulltulas");
+
+// The hidden pop-up must not peek into the screen
+assert(/\.toast \{[^}]*visibility: hidden/.test(html) && /\.toast\.show \{[^}]*visibility: visible/.test(html), "hidden toast is invisible");
+
 console.log("OK smoke");
